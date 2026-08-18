@@ -6,11 +6,17 @@
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{xcolor}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{adjustbox} % <--- Added to smartly fix wide tables
+
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
 \begin{document}
 
-\title{Development of a Hybrid Quantum-Classical Security Framework for Attack-Resilient Small Modular Reactors}
+\title{A Hybrid QKD+PQC Security Architecture for a Five-Zone Small Modular Reactor Instrumentation and Control Network\\
+\large Finite-Key BB84 Integration with ML-KEM-768 / ML-DSA-65 Post-Quantum Cryptography --- Provenance-Audited Revision with Corrected Statistical Inference}
 
 \author{
 \IEEEauthorblockN{1\textsuperscript{st} Given Name Surname}
@@ -53,191 +59,438 @@ email address or ORCID}
 \maketitle
 
 \begin{abstract}
-This document is a model and instructions for \LaTeX. This and the IEEEtran.cls file define the components of your paper [title, text, heads, etc.]. *CRITICAL: Do Not Use Symbols, Special Characters, Footnotes, or Math in Paper Title or Abstract.
+Small Modular Reactors (SMRs) are designed with multi-decade service lives that will outlast the security margins of classical cryptography, exposing instrumentation and control networks to harvest-now, decrypt-later attacks. This paper presents a provenance-audited hybrid quantum key distribution (QKD) and post-quantum cryptography (PQC) security architecture for a five-zone, IEC 62443-aligned SMR network. Session keys are derived by securely hashing the outputs of a finite-key BB84 protocol and NIST-standardized ML-KEM-768 key encapsulation, then authenticated using ML-DSA-65. This revised study introduces a finite-statistical decoy-state model yielding a conservative 11.5\% to 15.1\% single-photon-certified fraction, employs a corrected Friedman-test framework to avoid statistical pseudo-replication, and proposes a decomposed Zone Protection Index. Threat simulations demonstrate that the hybrid configuration reduces the mean attack success rate by 63.8\% relative to a classical RSA/AES baseline. Furthermore, by amortizing QKD key delivery across a session, the architecture successfully meets strict 10-millisecond control-loop deadlines. Finally, a resource scalability analysis confirms the proposed finite-key QKD layer remains key-sufficient for network expansions up to 15 zones.
 \end{abstract}
 
 \begin{IEEEkeywords}
-component, formatting, style, styling, insert
+quantum key distribution, post-quantum cryptography, hybrid cryptography, small modular reactor, industrial control systems, BB84, decoy state, ML-KEM, ML-DSA, IEC 62443, Zone Protection Index
 \end{IEEEkeywords}
 
 \section{Introduction}
-This document is a model and instructions for \LaTeX. Please observe the conference page limits. For more information about how to become an IEEE Conference author or how to write your paper, please visit IEEE Conference Author Center website: https://conferences.ieeeauthorcenter.ieee.org/.
+Small Modular Reactors (SMRs) pair compact, factory-fabricated reactor units with digitally instrumented control systems expected to remain in service for thirty to sixty years. The U.S. Cybersecurity and Infrastructure Security Agency has noted that operational technology (OT) of this kind may be among the last remaining platforms to achieve post-quantum cryptographic standards because of its long refresh cycles \cite{ref4}. Data intercepted from an SMR I\&C network today --- setpoints, telemetry, protection-system commands --- can be stored and decrypted retroactively once a cryptographically relevant quantum computer becomes available, a threat model commonly termed harvest-now, decrypt-later.
 
-\subsection{Maintaining the Integrity of the Specifications}
-The IEEEtran class file is used to format your paper and style the text. All margins, column widths, line spaces, and text fonts are prescribed; please do not alter them. You may note peculiarities. For example, the head margin measures proportionately more than is customary. This measurement and others are deliberate, using specifications that anticipate your paper as one part of the entire proceedings, and not as an independent document. Please do not revise any of the current designations.
+Two complementary countermeasures exist. Quantum key distribution (QKD) offers information-theoretic security rooted in the physics of single-photon measurement but has limited authentication scalability and requires dedicated optical hardware. Post-quantum cryptography (PQC) offers scalable, software-only key establishment secured against known quantum algorithms, but its security rests on computational hardness assumptions that could in principle be weakened by future cryptanalysis. Recent experimental work has shown that combining the two in a single authenticated key-exchange primitive yields a system broken only if both the quantum channel and the lattice problem are simultaneously compromised \cite{ref1,ref2,ref3}. This paper applies that hybrid principle to a five-zone, IEC 62443-segmented SMR I\&C architecture with per-zone control-loop deadlines ranging from 10~ms to 2~s.
 
-\section{Prepare Your Paper Before Styling}
-Before you begin to format your paper, first write and save the content as a separate text file. Complete all content and organizational editing before formatting. Please note sections II-A to II-H below for more information on proofreading, spelling and grammar.
+This revision differs from the prior version of this study in three respects that materially affect the reported numbers. First, the decoy-state key-rate model was replaced with a finite-statistical block model that reports a substantially more conservative single-photon-certified fraction (11.5--15.1\% of the ideal rate, versus $\approx$40\% previously), because the earlier estimate did not fully propagate finite-block statistical penalties. Second, the threat-simulation statistics were corrected: the original analysis applied Kruskal--Wallis and Mann--Whitney tests to 10,000 correlated Monte Carlo draws per condition, which inflates significance through pseudo-replication; this revision instead applies a Friedman test to 20 independent boundary$\times$attack blocks, the appropriate unit of statistical independence in this design, with a permutation test as a distribution-free cross-check. Third, ZPI was decomposed into five auditable sub-scores and a bounded diagnostic variant, and every parameter feeding the pipeline is now tabulated with an explicit provenance label --- measured, simulated, literature-derived, or assumed --- so that readers can see exactly which numbers in this paper come from data and which come from modeling choices.
 
-Keep your text and graphic files separate until after the text has been formatted and styled. Do not number text heads---\LaTeX\ will do that for you.
+The contributions of this work are: (i) a composable finite-key BB84 channel model, extended with a two-decoy weak-coherent-pulse (WCP) source and a finite-block acquisition-time correction, evaluated at all four SMR zone boundaries; (ii) a hybrid session-key construction $K = \text{SHA3-256}(K_{\text{QKD}} \parallel K_{\text{PQC}})$ authenticated with ML-DSA-65 and benchmarked directly against liboqs implementations of ML-KEM-768 and ML-DSA-65; (iii) a decomposed Zone Protection Index (ZPI) with five auditable sub-scores and a bounded [0,1] diagnostic variant, cross-checked against a 5,000-trial diagnostic-robustness simulation and against inverse CVSS v3.1 severity, reported transparently as exploratory given the small independent sample; (iv) a corrected two-tier latency model separating background QKD session establishment from per-message overhead, identifying a larger-than-previously-reported 38.5~ms naive-mode deadline violation at Zone 1$\rightarrow$Zone 2 and resolving it through key amortization; (v) a Monte Carlo threat simulation validated with a Friedman test on independent boundary$\times$attack blocks, a bootstrap-confidence-interval cross-check, and two independent sensitivity analyses; and (vi) a projected key-resource scalability analysis identifying the network size at which the finite-key QKD layer, as parameterized, would cease to be key-sufficient.
 
-\subsection{Abbreviations and Acronyms}
-Define abbreviations and acronyms the first time they are used in the text, even after they have been defined in the abstract. Abbreviations such as IEEE, SI, MKS, CGS, ac, dc, and rms do not have to be defined. Do not use abbreviations in the title or heads unless they are unavoidable.
+Anomaly-detection modules exercised elsewhere in the underlying simulation (BATADAL/SWaT-based intrusion detection) are outside the scope of this paper, which focuses exclusively on the hybrid QKD+PQC key-establishment layer.
 
-\subsection{Units}
-\begin{itemize}
-\item Use either SI (MKS) or CGS as primary units. (SI units are encouraged.) English units may be used as secondary units (in parentheses). An exception would be the use of English units as identifiers in trade, such as ``3.5-inch disk drive''.
-\item Avoid combining SI and CGS units, such as current in amperes and magnetic field in oersteds. This often leads to confusion because equations do not balance dimensionally. If you must use mixed units, clearly state the units for each quantity that you use in an equation.
-\item Do not mix complete spellings and abbreviations of units: ``Wb/m2'' or ``webers per square meter'', not ``webers/m2''. Spell out units when they appear in text: ``. . . a few henries'', not ``. . . a few H''.
-\item Use a zero before decimal points: ``0.25'', not ``.25''. Use ``cm3'', not ``cc''.)
-\end{itemize}
-
-\subsection{Equations}
-Number equations consecutively. To make your equations more compact, you may use the solidus ( / ), the exp function, or appropriate exponents. Italicize Roman symbols for quantities and variables, but not Greek symbols. Use a long dash rather than a hyphen for a minus sign. Punctuate equations with commas or periods when they are part of a sentence, as in:
-\begin{equation}
-a+b=\gamma
-\end{equation}
-Be sure that the symbols in your equation have been defined before or immediately following the equation. Use ``(1)'', not ``Eq. (1)'' or ``equation (1)'', except at the beginning of a sentence: ``Equation (1) is . . .''
-
-\subsection{\LaTeX-Specific Advice}
-Please use ``soft'' (e.g., \verb|\eqref{Eq}|) cross references instead of ``hard'' references (e.g., (1)). That will make it possible to combine sections, add equations, or change the order of figures or citations without having to go through the file line by line.
-
-Please don't use the \{eqnarray\} equation environment. Use \{align\} or \{IEEEeqnarray\} instead. The \{eqnarray\} environment leaves unsightly spaces around relation symbols.
-
-Please note that the \{subequations\} environment in \LaTeX\ will increment the main equation counter even when there are no equation numbers displayed. If you forget that, you might write an article in which the equation numbers skip from (17) to (20), causing the copy editors to wonder if you've discovered a new method of counting.
-
-BIBTEX does not work by magic. It doesn't get the bibliographic data from thin air but from .bib files. If you use BIBTEX to produce a bibliography you must send the .bib files.
-
-\LaTeX\ can't read your mind. If you assign the same label to a subsubsection and a table, you might find that Table I has been cross referenced as Table IV-B3.
-
-\LaTeX\ does not have precognitive abilities. If you put a \verb|\label| command before the command that updates the counter it's supposed to be using, the label will pick up the last counter to be cross referenced instead. In particular, a \verb|\label| command should not go before the caption of a figure or a table.
-
-Do not use \verb|\nonumber| inside the \{array\} environment. It will not stop equation numbers inside \{array\} (there won't be any anyway) and it might stop a wanted equation number in the surrounding equation.
-
-\subsection{Some Common Mistakes}
-\begin{itemize}
-\item The word ``data'' is plural, not singular.
-\item The subscript for the permeability of vacuum $\mu_0$, and other common scientific constants, is zero with subscript formatting, not a lowercase letter ``o''.
-\item In American English, commas, semicolons, periods, question and exclamation marks are located within quotation marks only when a complete thought or name is cited, such as a title or full quotation. When quotation marks are used, instead of a bold or italic typeface, to highlight a word or phrase, punctuation should appear outside of the quotation marks. A parenthetical phrase or statement at the end of a sentence is punctuated outside of the closing parenthesis (like this). (A parenthetical sentence is punctuated within the parentheses.)
-\item A graph within a graph is an ``inset'', not an ``insert''. The word alternatively is preferred to the word ``alternately'' (unless you really mean something that alternates).
-\item Do not use the word ``essentially'' to mean ``approximately'' or ``effectively''.
-\item In your paper title, if the words ``that uses'' can accurately replace the word ``using'', capitalize the ``u''; if not, keep using lower-cased.
-\item Be aware of the different meanings of the homophones ``affect'' and ``effect'', ``complement'' and ``compliment'', ``discreet'' and ``discrete'', ``principal'' and ``principle''.
-\item Do not confuse ``imply'' and ``infer''.
-\item The prefix ``non'' is not a word; it should be joined to the word it modifies, usually without a hyphen.
-\item There is no period after the ``et'' in the Latin abbreviation ``et al.''.
-\item The abbreviation ``i.e.'' means ``that is'', and the abbreviation ``e.g.'' means ``for example''.
-\end{itemize}
-An excellent style manual for science writers is \cite{b7}.
-
-\subsection{Authors and Affiliations}
-The class file is designed for, but not limited to, six authors. A minimum of one author is required for all conference articles. Author names should be listed starting from left to right and then moving down to the next line. This is the author sequence that will be used in future citations and by indexing services. Names should not be listed in columns nor group by affiliation. Please keep your affiliations as succinct as possible (for example, do not differentiate among departments of the same organization).
-
-\subsection{Identify the Headings}
-Headings, or heads, are organizational devices that guide the reader through your paper. There are two types: component heads and text heads.
-
-Component heads identify the different components of your paper and are not topically subordinate to each other. Examples include Acknowledgments and References and, for these, the correct style to use is ``Heading 5''. Use ``figure caption'' for your Figure captions, and ``table head'' for your table title. Run-in heads, such as ``Abstract'', will require you to apply a style (in this case, italic) in addition to the style provided by the drop down menu to differentiate the head from the text.
-
-Text heads organize the topics on a relational, hierarchical basis. For example, the paper title is the primary text head because all subsequent material relates and elaborates on this one topic. If there are two or more sub-topics, the next level head (uppercase Roman numerals) should be used and, conversely, if there are not at least two sub-topics, then no subheads should be introduced.
-
-\subsection{Figures and Tables}
-\paragraph{Positioning Figures and Tables} Place figures and tables at the top and bottom of columns. Avoid placing them in the middle of columns. Large figures and tables may span across both columns. Figure captions should be below the figures; table heads should appear above the tables. Insert figures and tables after they are cited in the text. Use the abbreviation ``Fig. 1'', even at the beginning of a sentence.
+\section{Related Work}
+Table~\ref{tab:related_work} summarizes the most relevant 2023--2025 literature. No prior work combines a hybrid QKD+PQC key-establishment layer with a zone-segmented, IEC 62443-aligned nuclear I\&C architecture, an explicit real-time latency budget, and a provenance-audited, pseudo-replication-corrected statistical validation --- the gap this paper addresses.
 
 \begin{table}[htbp]
-\caption{Table Type Styles}
+\caption{RELATED WORK AND GAP ANALYSIS}
+\label{tab:related_work}
 \begin{center}
-\begin{tabular}{|c|c|c|c|}
-\hline
-\textbf{Table}&\multicolumn{3}{|c|}{\textbf{Table Column Head}} \\
-\cline{2-4}
-\textbf{Head} & \textbf{\textit{Table column subhead}}& \textbf{\textit{Subhead}}& \textbf{\textit{Subhead}} \\
-\hline
-copy& More table copy$^{\mathrm{a}}$& & \\
-\hline
-\multicolumn{4}{l}{$^{\mathrm{a}}$Sample of a Table footnote.}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{p{1.8cm}p{1.5cm}p{2.3cm}p{2.0cm}}
+\toprule
+\textbf{Category} & \textbf{Source} & \textbf{Contribution} & \textbf{Gap addressed here} \\
+\midrule
+Hybrid QKD+PQC & Garms \cite{ref1}, Zeng \cite{ref2}, Geitz \cite{ref3} & FPGA hybrid QKD+ML-KEM; composable proofs; OpenQKD field trial & No ICS/SCADA context or zone segmentation \\
+\midrule
+PQC for ICS/OT & CISA/DHS \cite{ref4}, Oliva del Moral \cite{ref5} & OT as PQC-migration laggard; ML-KEM/ML-DSA on SCADA HW & No QKD integration; no nuclear context \\
+\midrule
+Nuclear ICS & Son \cite{ref6}, PNNL/INL \cite{ref7}, Zaidi \cite{ref9} & AES baseline latency; regulatory gap; threat taxonomy & No deployable QKD+PQC combination \\
+\midrule
+PQC standards & NIST \cite{ref10,ref11,ref12} & Finalized FIPS 203/204/205 & Primary standards implemented here \\
+\midrule
+Decoy-state QKD & Lo \cite{ref13}, Curty \cite{ref15}, Lim \cite{ref16} & Finite-key bounds for WCP decoy state & Adapted to short-distance ICS regime with finite-block correction \\
+\bottomrule
 \end{tabular}
-\label{tab1}
+\end{adjustbox}
 \end{center}
 \end{table}
 
-Figure Labels: Use 8 point Times New Roman for Figure labels. Use words rather than symbols or abbreviations when writing Figure axis labels to avoid confusing the reader. As an example, write the quantity ``Magnetization'', or ``Magnetization, M'', not just ``M''. If including units in the label, present them within parentheses. Do not label axes only with units. In the example, write ``Magnetization (A/m)'' or ``Magnetization \{A[m(1)]\}'', not just ``A/m''. Do not label axes with a ratio of quantities and units. For example, write ``Temperature (K)'', not ``Temperature/K''.
+\section{System Model}
+\label{sec:system_model}
+We model the SMR I\&C network as a directed graph of 19 nodes across five IEC 62443 zones: Zone 1 (safety and field instrumentation), Zone 2 (distributed control system and plant-floor firewall), Zone 3 (supervisory HMI and historian), Zone 4 (enterprise workstations and Active Directory), and Zone 5 (DMZ and external gateway). Mean node vulnerability increases monotonically from Zone 1 (0.34) to Zone 5 (0.75), reflecting the standard ICS assumption that outer zones face greater exposure while inner zones carry greater consequence. Five attack-path archetypes --- man-in-the-middle, replay, false-data injection, insider, and malware propagation --- drive the Monte Carlo threat simulation of Section~\ref{sec:methodology}-H. Every inter-zone boundary is secured by an independent hybrid session (Section~\ref{sec:methodology}-D).
+
+\begin{table}[htbp]
+\caption{SMR ZONE BOUNDARY CHARACTERISTICS AND CONTROL-LOOP DEADLINES}
+\label{tab:zone_boundaries}
+\begin{center}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Boundary} & \textbf{Function} & \textbf{Nodes} & \textbf{Vuln. (src/dst)} & \textbf{Deadline} \\
+\midrule
+Z1$\rightarrow$Z2 & Safety$\rightarrow$DCS & 5$\rightarrow$4 & 0.34 / 0.50 & 10 ms \\
+Z2$\rightarrow$Z3 & DCS$\rightarrow$Superv. & 4$\rightarrow$4 & 0.50 / 0.59 & 100 ms \\
+Z3$\rightarrow$Z4 & Superv.$\rightarrow$Enterp. & 4$\rightarrow$3 & 0.59 / 0.67 & 500 ms \\
+Z4$\rightarrow$Z5 & Enterp.$\rightarrow$DMZ & 3$\rightarrow$3 & 0.67 / 0.75 & 2000 ms \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\end{table}
 
 \section{Methodology}
 \label{sec:methodology}
 
-This research develops and evaluates a hybrid QKD+PQC (quantum--classical) security framework for a simulated five-zone SMR ICS based on IEC~62443, made up of 19 nodes and 20 inter-zone links, with Zone~1 as the safety instrumentation layer and Zone~5 as the enterprise network. The end-to-end workflow connects a QKD subsystem and a PQC subsystem to each of the five zones, with a hybrid key combiner drawing on both via SHA3-256. The five zones and their functions are summarized in Fig.~\ref{fig:summarized}.
-
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\columnwidth]{Images/Summarized.PNG}}
-\caption{Five-zone SMR ICS architecture with hybrid QKD + PQC security integration, summarizing the layer functions and the QKD/PQC key-derivation flow.}
-\label{fig:summarized}
-\end{figure}
-
-On the QKD side, inter-zone communication over a quantum channel implemented on fiber runs finite-key, decoy-state BB84~\cite{b1}, accounting for channel loss, QBER, and photon-number-splitting (PNS) defense. On the PQC side, the lattice-based ML-KEM-768 handles key encapsulation, while the module-lattice ML-DSA-65 and the hash-based SLH-DSA handle digital signatures. Together, these provide key encapsulation, digital signatures, authentication, and integrity, standardized under NIST FIPS 203, 204, and 205~\cite{b2}. The QKD key and the PQC key are combined through a key-derivation step into a hybrid session key, which is then stored, rotated, revoked, and destroyed as part of secure key storage.
-
-\subsection{QKD Modeling}
-Finite-key BB84 QKD is modeled using the standard fiber-channel transmittance and quantum bit-error-rate (QBER) formulation used in practical BB84 implementations, together with the Leverrier~\cite{b5} finite-key secret-length bound, given in \eqref{eq:eta_ch}--\eqref{eq:finite_key}.
-
-\begin{equation}
-\eta_{ch} = 10^{-\alpha_f L / 10}
-\label{eq:eta_ch}
-\end{equation}
-
-\begin{equation}
-e = e_{opt} + e_{dark} + 0.25\, p_{Eve}
-\label{eq:qber}
-\end{equation}
-
-\begin{equation}
-l = n_{key}\left[1 - h(e_{ph})\right] - f\, n_{key}\, h(e) - \frac{2\log_2(1/\varepsilon)}{\sqrt{n_{sift}}}
-\label{eq:finite_key}
-\end{equation}
-
-To close the photon-number-splitting (PNS) attack surface, a decoy-state weak-coherent-pulse (WCP) model following Lo, Ma and Chen (2005)~\cite{b3} is used, giving the single-photon gain lower bound $Q_{1,L}$ and the decoy-state secret key length in \eqref{eq:decoy}.
-
-\begin{equation}
-l = n_{sift}\left(\frac{Q_{1,L}}{Q_{\mu}}\right)\left[1 - h(e_{1,U})\right] - f\, n_{sift}\, h(E_{\mu}) - \Delta_{finite}\, n_{sift}
-\label{eq:decoy}
-\end{equation}
-
-\subsection{PQC Layer}
-PQC key encapsulation and signatures use ML-KEM-768, ML-DSA-65, and SLH-DSA-SHAKE-128s, standardized in NIST FIPS 203, 204, and 205~\cite{b2}, and are benchmarked for timing and key/signature size. The hybrid session key is derived using a SHA3-256 combiner, consistent with hybrid PQC-QKD composable-security combiner constructions~\cite{b2,b7}, given in \eqref{eq:hybrid_key}.
-
-\begin{equation}
-K = \mathrm{SHA3\text{-}256}\left(K_{QKD} \parallel K_{PQC}\right)
-\label{eq:hybrid_key}
-\end{equation}
-
-\subsection{Per-Zone Security Scoring}
-Per-zone security is scored using a weighted confidentiality--integrity--availability formulation in \eqref{eq:per_zone}, and combined into a Hybrid Security Score in \eqref{eq:hybrid_score}, from which the composite Zone Protection Index (ZPI) is computed in \eqref{eq:zpi}. Equations \eqref{eq:per_zone}--\eqref{eq:zpi} are the composite security metrics proposed and validated in this study, cross-validated against IEC~62443-3-3 Security Levels~\cite{b10} and CVSS v3.1 scores.
-
-\begin{equation}
-S_z = w_A A_z + w_I I_z + w_C C_z
-\label{eq:per_zone}
-\end{equation}
-
-\begin{equation}
-H_z = \alpha\, S_z^{QKD} + (1-\alpha)\, S_z^{PQC} + \beta\, S_z^{QKD}\, S_z^{PQC}
-\label{eq:hybrid_score}
-\end{equation}
-
-\begin{equation}
-\mathrm{ZPI} = \frac{1}{|Z|} \sum_{z} \frac{H_z}{R_z^{baseline}}
-\label{eq:zpi}
-\end{equation}
-
-\subsection{Evaluation Workflow}
-The evaluation methodology proceeds through eight stages, applied to the five-zone SMR ICS testbed of 19 nodes and 20 inter-zone links, and is summarized in Fig.~\ref{fig:evalworkflow}. 1) a four-configuration comparison covering classical RSA/AES, QKD-only, PQC-only, and hybrid QKD+PQC, built on top of the QKD modeling, PQC layer, and hybrid key combiner described above; 2) threat simulation, using Monte Carlo methods to obtain the attack success rate for each configuration, per zone; 3) latency modeling, using a corrected zone-pair latency model checked against PLC control-loop deadlines ranging from 10~ms to 2000~ms; 4) per-zone security scoring, using \eqref{eq:per_zone} and \eqref{eq:hybrid_score}; 5) Zone Protection Index computation, using \eqref{eq:zpi}; 6) statistical validation, using Mann-Whitney U tests, Kruskal-Wallis H tests, Cohen's d, Welch's t-test, and 95\% confidence intervals; 7) a monotonicity check, an eight-scenario rank-order verification; and 8) a sensitivity analysis, a $\pm$30\% perturbation of the threat-mitigation matrix. These stages feed into an optimized hybrid security profile for the five-zone SMR ICS.
-
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\columnwidth]{Images/Evalution workflow.PNG}}
-\caption{Evaluation workflow applied to the five-zone SMR ICS testbed.}
-\label{fig:evalworkflow}
-\end{figure}
-
-The overall methodology, from the five-zone testbed through the QKD/PQC subsystems, per-zone scoring, and the optimized hybrid security profile, is summarized in Fig.~\ref{fig:methodology}.
-
 \begin{figure}[htbp]
 \centerline{\includegraphics[width=\columnwidth]{Images/Methodology.PNG}}
-\caption{Overview of the proposed hybrid QKD+PQC evaluation methodology.}
+\caption{Overview of the proposed hybrid QKD+PQC evaluation methodology and processing pipeline.}
 \label{fig:methodology}
 \end{figure}
 
-\subsection{Evaluation Approach}
-The four configurations (classical RSA/AES, QKD-only, PQC-only, and hybrid QKD+PQC) are compared through Monte Carlo threat simulation, giving the attack success rate, and a corrected zone-pair latency model checked against PLC control-loop deadlines (10~ms to 2000~ms). Statistical validation uses Mann-Whitney U tests, Cohen's d, Kruskal-Wallis H tests, Welch's t-test, and 95\% confidence intervals, together with an eight-scenario monotonicity check and a $\pm$30\% sensitivity analysis on the threat-mitigation matrix.
+Fig.~\ref{fig:methodology} traces the pipeline from the five-zone SMR system model, through finite-key BB84/decoy-state QKD and PQC benchmarking, to hybrid session-key construction, provenance-audited ZPI scoring, latency amortization, and Monte Carlo statistical validation with corrected inference.
 
-\section*{Acknowledgment}
-The preferred spelling of the word ``acknowledgment'' in America is without an ``e'' after the ``g''. Avoid the stilted expression ``one of us (R. B. G.) thanks . . .''. Instead, try ``R. B. G. thanks. . .''. Put sponsor acknowledgments in the unnumbered footnote on the first page.
+\subsection{Channel Physics and Finite-Key BB84}
+Each inter-zone boundary is modeled as a dedicated SMF-28 fiber ($0.2\text{ dB/km}$ at $1550\text{ nm}$) with an InGaAs APD detector (efficiency $\eta_d=0.20$), a dark-count rate of $500\text{ s}^{-1}$ at a $1\text{ MHz}$ clock, and composable security parameter $\varepsilon=10^{-10}$. Channel transmittance is:
+\begin{equation}
+\eta_{\text{ch}} = 10^{-\alpha L / 10} \label{eq:1}
+\end{equation}
+where $\alpha$ is the fiber attenuation coefficient and $L$ the boundary distance. QBER combines optical misalignment, dark-count contribution, and an intercept-resend eavesdropping term:
+\begin{equation}
+e = e_{\text{opt}} + e_{\text{dark}} + 0.25 \cdot p_{\text{Eve}} \label{eq:2}
+\end{equation}
+Given sifted key length $n_{\text{sift}}$, measured QBER $\hat{e}$, binary entropy $h(\cdot)$, and error-correction leakage factor $f=1.16$, the finite-key secret length follows a Leftover-Hash-Lemma / smooth-entropy construction:
+\begin{equation}
+\ell = n_{\text{sift}}[1-h(\hat{e})] - f \cdot n_{\text{sift}} \cdot h(\hat{e}) - \Delta \label{eq:3}
+\end{equation}
+with composable finite-key penalty:
+\begin{equation}
+\Delta = \frac{2 \log_2(1/\varepsilon)}{\sqrt{n_{\text{sift}}}} \label{eq:4}
+\end{equation}
+following the tight finite-key analysis of Tomamichel, Lim, Gisin and Renner \cite{ref17}. Privacy amplification uses a SHA3-512-based Toeplitz-equivalent hash, and the protocol aborts if measured QBER exceeds the 11\% BB84 security threshold.
+
+\subsection{Finite-Statistical Decoy-State WCP Extension}
+An idealized single-photon source is not available in practice; SMR deployments would use a weak coherent pulse (WCP) laser, vulnerable to photon-number-splitting (PNS) attacks. We model a two-decoy (vacuum+weak) protocol with signal intensity $\mu=0.6$, weak decoy $\nu=0.1$, vacuum decoy $\omega \rightarrow 0$, following Lo, Ma and Chen \cite{ref13}. Relative to the previous version, this revision replaces the analytic Azuma-bound estimate with a finite-statistical block simulation over a $10^9$-pulse acquisition block ($\approx 1000\text{ s}$ at $1\text{ MHz}$), which propagates block-level sampling variance directly rather than through a closed-form correction term. The resulting single-photon-certified fraction of signal pulses is markedly more conservative than the earlier estimate.
+
+\begin{table}[htbp]
+\caption{FINITE-STATISTICAL QKD: IDEAL vs. TWO-DECOY WCP KEY RATE (PER BOUNDARY)}
+\label{tab:qkd_rates}
+\begin{center}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Boundary} & \textbf{Dist.(km)} & \textbf{Ideal (bps)} & \textbf{WCP (bps)} & \textbf{WCP/Ideal} \\
+\midrule
+Z1$\rightarrow$Z2 & 0.5 & 37,632.3 & 5,698.0 & 15.14\% \\
+Z2$\rightarrow$Z3 & 1.0 & 36,829.8 & 5,494.1 & 14.92\% \\
+Z3$\rightarrow$Z4 & 2.5 & 34,510.9 & 4,911.8 & 14.23\% \\
+Z4$\rightarrow$Z5 & 8.0 & 27,069.7 & 3,113.0 & 11.50\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\end{table}
+
+Replacing the idealized single-photon source with the finite-statistical two-decoy WCP source retains only 11.5--15.1\% of the ideal secret key rate at each boundary --- a substantially more conservative figure than the $\approx 39$--40\% reported previously, because the finite-block statistical model attributes a larger share of raw detections to sampling uncertainty rather than certified single-photon events. This does not change the qualitative conclusion that a WCP source is usable at ICS-relevant short distances, but it materially changes the naive per-message latency budget (Section~\ref{sec:methodology}-G) and is the primary driver of the larger deadline violation reported in this revision. Signal intensity $\mu=0.6$ remains near-optimal for the boundary distances considered (0.5--8.0 km).
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{Images/decoy state.png}}
+\caption{Finite-statistical secret key rate: ideal single-photon vs. two-decoy WCP source, per boundary.}
+\label{fig:decoy_state}
+\end{figure}
+
+For context, the modeled finite-statistical WCP rates (3.1--5.7 kbps across 0.5--8 km, Table~\ref{tab:qkd_rates}) sit well below secret-key rates reported for dedicated, continuously-operating commercial QKD hardware over comparable or longer distances. Toshiba's production QKD systems have demonstrated a continuous secret-key rate of 13.7 Mb/s over 10 km using purpose-built high-speed detectors and electronics \cite{ref22}, and a 2025 live commercial-fiber field trial over 21.8 km averaged 1.5 Mb/s using an ETSI-compliant production unit \cite{ref23}. At longer, more attenuated distances, reported field rates fall accordingly: a UK national quantum-network trial over a 66 km looped fiber link (16 dB loss) sustained 80 kbps \cite{ref24}, and a 2025 end-to-end QKD demonstration on a digital nuclear-reactor testbed using a Toshiba system reported a stable 320 kbps secret-key rate (3.8\% QBER at 54 km) \cite{ref25}. The roughly two-to-four-order-of-magnitude gap between these field/production numbers and the rates modeled here reflects the deliberately conservative hardware parameters assumed in this paper ($\eta_d=0.20$ InGaAs APD rather than the superconducting-nanowire detectors and high-speed electronics used in record-setting systems) and the finite $10^9$-pulse acquisition block used for the statistical correction, rather than a fundamental limit of WCP decoy-state QKD at ICS-relevant distances. Commercial-grade QKD hardware of this class would likely raise the finite-key rates substantially --- and with it the naive per-message latency margins of Section~\ref{sec:methodology}-G --- though the amortized-latency result reported here does not depend on that improvement.
+
+\subsection{Post-Quantum Cryptography Integration}
+We benchmark ML-KEM-768 (FIPS 203) and ML-DSA-65 (FIPS 204) directly against the Open Quantum Safe liboqs library (100 trials each, correctness-verified, measured on general-purpose hardware via the liboqs-Colab environment). Only ML-KEM-768 and ML-DSA-65 are used in the latency-critical hybrid path. SLH-DSA-SHAKE-128s (FIPS 205) was benchmarked in the prior version of this work (mean sign latency 115.6 ms) and remains excluded from the hybrid path on latency grounds; it is not re-measured here. Embedded PLC/RTU-class validation --- while suggested feasible by prior ARM Cortex-M0+ benchmarks \cite{ref19} --- has not yet been performed directly on this architecture.
+
+\begin{table}[htbp]
+\caption{PQC PRIMITIVE BENCHMARK (LIBOQS-MEASURED, n=100 TRIALS)}
+\label{tab:pqc_benchmarks}
+\begin{center}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{cccc}
+\toprule
+\textbf{Algorithm} & \textbf{Operation} & \textbf{Mean (ms)} & \textbf{Timing source} \\
+\midrule
+ML-KEM-768 & keygen & 0.02186 & measured/liboqs \\
+ML-KEM-768 & encaps & 0.02387 & measured/liboqs \\
+ML-KEM-768 & decaps & 0.02443 & measured/liboqs \\
+ML-DSA-65 & keygen & 0.07647 & measured/liboqs \\
+ML-DSA-65 & sign & 0.16623 & measured/liboqs \\
+ML-DSA-65 & verify & 0.06305 & measured/liboqs \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\end{table}
+
+All six operations were measured successfully in this revision, including ML-DSA-65 verify (not separately reported previously). All values are labeled measured/liboqs-Colab; none are reference or non-measured placeholders.
+
+\subsection{Hybrid Session Key Construction}
+For each boundary, a finite-key BB84 exchange yields $K_{\text{QKD}}$ and an ML-KEM-768 encapsulation/decapsulation yields $K_{\text{PQC}}$. The two are combined by:
+\begin{equation}
+K = \text{SHA3-256}(K_{\text{QKD}} \parallel K_{\text{PQC}}) \label{eq:7}
+\end{equation}
+and the combined key with a zone-boundary header is authenticated with an ML-DSA-65 signature before deployment to the boundary gateway. Following the general robust-combiner reasoning for hybrid key-encapsulation mechanisms and the specific experimental precedent of Garms et al. \cite{ref1}, a concatenation combiner of this form remains secure provided at least one component mechanism is unbroken: an adversary must simultaneously defeat the finite-key-secure quantum channel (information-theoretic, bounded by $\varepsilon$) and the ML-KEM-768 module-lattice hardness assumption (computational) to recover $K$. We note this is a standard security argument for combiners of this form, adapted here to a zone-segmented ICS setting, rather than a construction-specific formal proof.
+
+\subsection{Decomposed, Provenance-Audited Zone Protection Index (ZPI)}
+The Zone Protection Index remains defined as $\text{ZPI} = H_z / R_{\text{base}}$ \eqref{eq:9}, where $R_{\text{base}}$ is the mean node vulnerability of the two zones sharing the boundary. In this revision, the composite security score $H_z$ is decomposed into five auditable sub-scores rather than reported as a single opaque number: $S_{\text{QKD}}$ (finite-key channel security, driven by QBER and $\varepsilon$-composability), $S_{\text{PQC}}$ (ML-KEM/ML-DSA margin), $S_{\text{Key}}$ (key-management hygiene, currently saturated at 1.0 under the amortized-key architecture of Section~\ref{sec:methodology}-F), $S_{\text{Latency}}$ (fraction of the control-loop deadline consumed), and $S_{\text{Risk}}$ (residual zone risk, derived from CVSSB). A bounded [0,1] diagnostic variant, $\text{ZPI}_{\text{diagnostic}}$, is reported alongside the unbounded ratio for interpretability, since ZPI itself is a ratio without an upper bound and is not directly comparable across differently normalized studies. We stress that ZPI is a proposed metric and is not an IEC 62443 security-level score; SL bands are shown only as illustrative reference thresholds.
+
+\begin{equation}
+\text{ZPI} = \frac{H_z}{R_{\text{base}}} \label{eq:9}
+\end{equation}
+
+\begin{table}[htbp]
+\caption{ZONE PROTECTION INDEX BY BOUNDARY}
+\label{tab:zpi_summary}
+\begin{center}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Bnd.} & \textbf{CVSSB} & \textbf{$H_z$} & \textbf{$R_{\text{base}}$} & \textbf{ZPI} \\
+\midrule
+Z1$\rightarrow$Z2 & 4.30 & 0.9951 & 0.430 & 2.314 \\
+Z2$\rightarrow$Z3 & 5.45 & 0.9950 & 0.545 & 1.826 \\
+Z3$\rightarrow$Z4 & 6.65 & 0.9949 & 0.665 & 1.496 \\
+Z4$\rightarrow$Z5 & 7.60 & 0.9945 & 0.760 & 1.309 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\end{table}
+
+The full sub-score decomposition ($S_{\text{QKD}}, S_{\text{PQC}}, S_{\text{Key}}, S_{\text{Latency}}, S_{\text{Risk}}$) and the bounded diagnostic variant $\text{ZPI}_{\text{diagnostic}}$ are summarized narratively below and included in full in the published data; $S_{\text{QKD}}$ ranges 0.917--0.925, $S_{\text{PQC}}$ ranges 0.972--1.000, $S_{\text{Latency}}$ ranges 0.646--0.998, and $\text{ZPI}_{\text{diagnostic}}$ ranges 0.823--0.868 across the four boundaries.
+
+$S_{\text{Key}}$ (key-management hygiene) equals 1.0 at every boundary under the amortized-key architecture and is omitted as a column for space; it is included in the published data. Mean ZPI across the network is 1.736, with Z1$\rightarrow$Z2 (2.314) at the illustrative SL-3 threshold and above, Z2$\rightarrow$Z3 (1.826) and Z3$\rightarrow$Z4 (1.496) at or near the SL-3 boundary, and the outermost Z4$\rightarrow$Z5 (1.309) at the illustrative SL-2 threshold and above --- the lower score driven by greater residual vulnerability of the enterprise/DMZ zones, not weaker cryptography ($S_{\text{QKD}}$ and $S_{\text{PQC}}$ both remain above 0.91 at every boundary). The diagnostic variant follows the same monotone ordering and stays within a narrow 0.82--0.87 band, indicating the bounded score does not distort the ranking implied by the raw ratio.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{Images/zone protection index.png}}
+\caption{Proposed Zone Protection Index per inter-zone boundary against illustrative IEC 62443 SL-2/SL-3 reference thresholds.}
+\label{fig:zone_protection_index}
+\end{figure}
+
+To test whether the diagnostic ZPI variant is stable under parameter uncertainty, we additionally ran a 5,000-trial Monte Carlo perturbation of the diagnostic-score inputs. The mean diagnostic score across trials was 0.840 (std 0.094, range 0.453--0.993), and --- more conservatively --- the minimum diagnostic score observed within each trial across the four boundaries averaged 0.789 (std 0.107, range 0.310--0.987). Even under this more conservative worst-boundary-per-trial statistic, the diagnostic score remained comfortably above the illustrative SL-2 band in the large majority of trials, supporting the robustness of the decomposed scoring approach beyond the four point estimates in Table~\ref{tab:zpi_summary}.
+
+\subsection{Construct Validity Against CVSS: An Honest Small-n Check}
+A correlation between ZPI and inverse CVSS v3.1-weighted severity across the four independent zone boundaries ($n=4$) yields Pearson $r=1.00$ ($p=8.75\times 10^{-8}$) and Spearman $r=1.00$ ($p<10^{-15}$). We report this as exploratory rather than confirmatory: ZPI's $R_{\text{base}}$ term and CVSSB both increase monotonically with the same per-zone severity assumptions used to build the system model (Section~\ref{sec:system_model}), so a near-perfect correlation at $n=4$ is expected largely by construction and is statistically fragile --- any single boundary could flip the sign with additional data. External validation would require additional independent zones/topologies or a severity benchmark not derived from the same configuration-strength assumptions used to build ZPI.
+
+\subsection{Latency Model and Key Amortization}
+QKD session establishment runs continuously in the background and does not block ICS traffic; ICS messages instead draw pre-generated key material from a hardware security module (HSM). The latency delaying a control message is:
+\begin{equation}
+L_{\text{msg}} = L_{\text{chan}} + L_{\text{key}} + L_{\text{KEM}} + L_{\text{DSA}} \label{eq:10}
+\end{equation}
+Using the revised, more conservative finite-statistical WCP key rate of Table~\ref{tab:qkd_rates} (5,698.0 bps at Z1$\rightarrow$Z2), a naive per-message draw of a fresh 256-bit key costs $L_{\text{key}}=44.93\text{ ms}$, and total naive latency reaches $48.47\text{ ms}$ against the $10\text{ ms}$ deadline --- a $38.47\text{ ms}$ violation, substantially larger than the $2.48\text{ ms}$ violation reported previously, because the finite-statistical key rate is lower than the earlier decoy-state estimate. Following TLS 1.3 session resumption and ETSI GS QKD 004 pre-loaded key buffers \cite{ref21}, we amortize the key-delivery cost once per session, after which $L_{\text{key}}\rightarrow 0$ for subsequent messages: amortized total latency falls to $3.54\text{ ms}$, a $+6.46\text{ ms}$ margin, resolving the violation without new hardware. QKD acquisition itself ($\approx 1000\text{ s}$ per finite pulse block) is background service time and is never charged per message.
+
+\begin{table}[htbp]
+\caption{LATENCY BUDGET BY BOUNDARY (NAIVE vs. AMORTIZED)}
+\label{tab:latency_budget}
+\begin{center}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{cccccc}
+\toprule
+\textbf{Bnd.} & \textbf{Deadline} & \textbf{Naive (ms)} & \textbf{Amort. (ms)} & \textbf{Naive met?} & \textbf{Met?} \\
+\midrule
+Z1$\rightarrow$Z2 & 10 ms & 48.47 & 3.54 & No & Yes \\
+Z2$\rightarrow$Z3 & 100 ms & 50.13 & 3.54 & Yes & Yes \\
+Z3$\rightarrow$Z4 & 500 ms & 55.66 & 3.54 & Yes & Yes \\
+Z4$\rightarrow$Z5 & 2000 ms & 85.77 & 3.54 & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\end{table}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{Images/fig2_latency_amortization.png}}
+\caption{Effective per-message latency vs. number of messages sharing one session key, all boundaries. Amortization drives effective latency below 0.2 ms once a session exceeds $\approx$100 messages.}
+\label{fig:latency_amortization}
+\end{figure}
+
+\subsection{Threat Simulation and Corrected Statistical Methods}
+A Monte Carlo threat simulator draws trials per (attack type, configuration, boundary) combination across five attack types --- man-in-the-middle, replay, false-data injection, insider, and malware propagation --- and four configurations: classical RSA/AES, PQC-only, QKD-only, and hybrid. Per-attack success probability combines a literature-informed base rate, a configuration-specific mitigation factor, and target-zone vulnerability.
+
+Critically, this revision corrects a statistical-inference error in the previous version. The earlier analysis applied Kruskal--Wallis and Mann--Whitney tests directly to thousands of individual Monte Carlo draws per configuration, treating each draw as an independent sample; because draws sharing a (boundary, attack) cell are generated from the same underlying rate parameters, this inflates the effective sample size and understates true $p$-values (pseudo-replication). The corrected analysis instead computes one mean ASR per (boundary, attack, configuration) cell --- 4 boundaries $\times$ 5 attacks = 20 independent statistical blocks --- and applies a Friedman test (the appropriate non-parametric repeated-measures test across configurations within blocks), with paired Wilcoxon signed-rank tests and a 5,000-iteration permutation test as distribution-free cross-checks.
+
+\begin{table}[htbp]
+\caption{MEAN NETWORK ASR BY CONFIGURATION (20 BOUNDARY$\times$ATTACK BLOCKS)}
+\label{tab:mean_asr}
+\begin{center}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{cc}
+\toprule
+\textbf{Configuration} & \textbf{Mean ASR} \\
+\midrule
+Classical RSA/AES & 0.0632 \\
+PQC-only & 0.0429 \\
+QKD-only & 0.0387 \\
+Hybrid QKD+PQC & 0.0229 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\end{table}
+
+\begin{table}[htbp]
+\caption{MEAN ASR BY BOUNDARY, ATTACK TYPE, AND CONFIGURATION}
+\label{tab:asr_breakdown}
+\begin{center}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{cccccc}
+\toprule
+\textbf{Bnd.} & \textbf{Attack} & \textbf{Class.} & \textbf{Hybrid} & \textbf{PQC} & \textbf{QKD} \\
+\midrule
+Z1$\rightarrow$Z2 & False injection & 0.052 & 0.022 & 0.040 & 0.036 \\
+Z1$\rightarrow$Z2 & Insider & 0.042 & 0.028 & 0.042 & 0.042 \\
+Z1$\rightarrow$Z2 & MITM & 0.064 & 0.018 & 0.034 & 0.032 \\
+Z1$\rightarrow$Z2 & Malware & 0.046 & 0.022 & 0.042 & 0.036 \\
+Z1$\rightarrow$Z2 & Replay & 0.058 & 0.012 & 0.028 & 0.026 \\
+\midrule
+Z2$\rightarrow$Z3 & False injection & 0.068 & 0.018 & 0.046 & 0.036 \\
+Z2$\rightarrow$Z3 & Insider & 0.034 & 0.026 & 0.034 & 0.034 \\
+Z2$\rightarrow$Z3 & MITM & 0.102 & 0.012 & 0.040 & 0.036 \\
+Z2$\rightarrow$Z3 & Malware & 0.058 & 0.030 & 0.052 & 0.050 \\
+Z2$\rightarrow$Z3 & Replay & 0.050 & 0.018 & 0.030 & 0.028 \\
+\midrule
+Z3$\rightarrow$Z4 & False injection & 0.078 & 0.022 & 0.062 & 0.050 \\
+Z3$\rightarrow$Z4 & Insider & 0.040 & 0.030 & 0.040 & 0.040 \\
+Z3$\rightarrow$Z4 & MITM & 0.098 & 0.024 & 0.046 & 0.042 \\
+Z3$\rightarrow$Z4 & Malware & 0.054 & 0.034 & 0.050 & 0.046 \\
+Z3$\rightarrow$Z4 & Replay & 0.084 & 0.024 & 0.042 & 0.036 \\
+\midrule
+Z4$\rightarrow$Z5 & False injection & 0.076 & 0.032 & 0.064 & 0.052 \\
+Z4$\rightarrow$Z5 & Insider & 0.036 & 0.028 & 0.036 & 0.036 \\
+Z4$\rightarrow$Z5 & MITM & 0.112 & 0.022 & 0.050 & 0.042 \\
+Z4$\rightarrow$Z5 & Malware & 0.052 & 0.030 & 0.048 & 0.046 \\
+Z4$\rightarrow$Z5 & Replay & 0.060 & 0.006 & 0.032 & 0.028 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\end{table}
+
+Table~\ref{tab:pairwise_reduction} summarizes the pairwise comparisons against the classical baseline. The hybrid configuration achieves the largest reduction: mean ASR falls from 0.0632 to 0.0229, a 63.8\% relative reduction (bootstrap 95\% CI on the reduction: [0.0302, 0.0516]; paired Cohen's $d=1.597$; Wilcoxon $p=4.4\times 10^{-5}$). PQC-only and QKD-only alone achieve smaller reductions (32.1\% and 38.8\% respectively), consistent with a superadditive hybrid effect. The omnibus Friedman test across all four configurations rejects the null hypothesis of equal ASR distributions ($\chi^2=55.83, p=4.6\times 10^{-12}$), and the hybrid-vs-classical result is confirmed by a 5,000-iteration permutation test ($p=0.0001$). We flag explicitly, per the corrected framework: inference here uses 20 boundary$\times$attack blocks, not the underlying thousands of individual Bernoulli draws.
+
+\begin{table}[htbp]
+\caption{PAIRWISE ASR REDUCTION vs. CLASSICAL BASELINE}
+\label{tab:pairwise_reduction}
+\begin{center}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{cccccc}
+\toprule
+\textbf{Comparison} & \textbf{Reduction} & \textbf{Rel.\%} & \textbf{95\% CI} & \textbf{Cohen's d} & \textbf{p} \\
+\midrule
+Cls.$-$PQC-only & 0.0203 & 32.1\% & [0.0120, 0.0296] & 0.989 & $2.2\times 10^{-4}$ \\
+Cls.$-$QKD-only & 0.0245 & 38.8\% & [0.0157, 0.0345] & 1.116 & $2.2\times 10^{-4}$ \\
+Cls.$-$Hybrid & 0.0403 & 63.8\% & [0.0302, 0.0516] & 1.597 & $4.4\times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\end{table}
+
+As an independent cross-check computed at the level of full Monte Carlo trials rather than block means, a bootstrap-resampled threat simulation (Fig.~\ref{fig:attack_asr_ci}) gives mean model-implied ASR of 0.371 (classical), 0.238 (PQC-only), 0.218 (QKD-only), and 0.092 (hybrid) with 95\% confidence intervals, corresponding to a 75.2\% relative reduction for hybrid vs. classical --- directionally consistent with, and numerically larger than, the block-level Friedman result. We report both figures rather than only the more favorable one: the 63.8\% figure is the statistically rigorous result under the corrected, non-pseudo-replicated inference framework (Section~\ref{sec:methodology}-H), while the 75.2\% bootstrap figure reflects the full-resolution simulation and is reported as a corroborating --- not a headline --- estimate.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{Images/fig3_attack_asr_ci.png}}
+\caption{Threat-model Monte Carlo mean ASR by configuration with bootstrap 95\% confidence intervals.}
+\label{fig:attack_asr_ci}
+\end{figure}
+
+\subsection{Sensitivity Analyses}
+Two independent sensitivity analyses test whether the hybrid configuration's advantage is an artifact of the specific literature-derived mitigation values assumed. The first perturbs a residual-factor input from $-30\%$ to $+30\%$ in 7 steps; the hybrid configuration remains the lowest-ASR configuration at every perturbation level, with the gap to the next-best alternative widening rather than narrowing at larger perturbations (Fig.~\ref{fig:threat_sensitivity}). The second independently rescales the entire mitigation matrix by a multiplicative factor from 0.70 to 1.30 across 5 levels; Table~\ref{tab:multiplicative_sensitivity} confirms hybrid remains the lowest-ASR configuration at all 5 levels tested.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{Images/fig5_threat_sensitivity.png}}
+\caption{Mean model-implied ASR by configuration under $\pm$30\% residual-factor perturbation.}
+\label{fig:threat_sensitivity}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{MULTIPLICATIVE-SCALE SENSITIVITY OF MEAN ASR}
+\label{tab:multiplicative_sensitivity}
+\begin{center}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Scale} & \textbf{Classical} & \textbf{PQC-only} & \textbf{QKD-only} & \textbf{Hybrid} \\
+\midrule
+0.70 & 0.0427 & 0.0299 & 0.0275 & 0.0162 \\
+0.85 & 0.0518 & 0.0363 & 0.0334 & 0.0199 \\
+1.00 & 0.0610 & 0.0427 & 0.0393 & 0.0234 \\
+1.15 & 0.0701 & 0.0491 & 0.0452 & 0.0269 \\
+1.30 & 0.0793 & 0.0555 & 0.0511 & 0.0304 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\end{table}
+
+Hybrid remains the lowest-ASR configuration in 5 of 5 sensitivity levels tested, corroborating the $\pm 30\%$ residual-factor result and indicating the reported ranking is not an artifact of the specific mitigation values assumed --- though, as before, it remains a simulation-based estimate pending field validation (Section~\ref{sec:limitations}).
+
+\subsection{Projected Key-Resource Scalability}
+This revision adds a scalability analysis absent from the previous version. The Monte Carlo simulation engine itself scales efficiently with network size: runtime grows from $6.2\text{ ms}$ at 3 zones (2 boundaries) to $53.8\text{ ms}$ at 20 zones (19 boundaries), for a fixed $2\times 10^7$ simulated pulses per boundary --- confirming the analysis pipeline is not a practical bottleneck as the architecture is extended beyond the four-boundary reference topology.
+
+More consequentially, we project the physical key-resource sufficiency of the finite-key QKD layer as the network grows, defined as the ratio of certified secret-key supply to session-key demand at fixed per-zone message rates. Fig.~\ref{fig:scalability} shows this key-sufficiency ratio falling from 7.1 at 3 zones to approximately 1.0 at 15 zones, crossing below the key-sufficient threshold shortly thereafter (0.75 at 20 zones). This indicates that, as parameterized (256-bit keys, 1 message/s, the finite-statistical WCP key rates of Table~\ref{tab:qkd_rates}), the hybrid architecture's QKD layer remains key-sufficient for networks of the reference topology's scale and up to roughly 3--4$\times$ its size, but would require either faster QKD hardware, larger pulse blocks, or a PQC-only fallback at very large zone counts --- a boundary condition not identified in the four-boundary analysis alone.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{Images/fig6_scalability.png}}
+\caption{Projected key-sufficiency ratio vs. number of network zones, with illustrative key-sufficient threshold at ratio = 1.}
+\label{fig:scalability}
+\end{figure}
+
+\subsection{Provenance Audit}
+Every quantity feeding the simulation pipeline is now tabulated with an explicit provenance label, reproduced in Table~\ref{tab:provenance_audit}, so that measured, simulated, literature/assumed, and derived values are not conflated in the reported results.
+
+\begin{table}[htbp]
+\caption{MODEL PARAMETER PROVENANCE AUDIT}
+\label{tab:provenance_audit}
+\begin{center}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{ccc}
+\toprule
+\textbf{Quantity} & \textbf{Value / Source} & \textbf{Provenance} \\
+\midrule
+QKD secret-key rate & finite-decoy simulation & simulated \\
+QKD attenuation & SMF-28 nominal model & literature/assumed \\
+QKD detector efficiency & 0.20 & assumed \\
+QKD dark probability & 0.0005 & assumed \\
+QKD optical error & 0.006 & assumed \\
+QKD pulse block & $1\times 10^9$ & assumed \\
+QKD acquisition time & $1.0\times 10^6\text{ s}$ & simulated \\
+ML-KEM-768 timing & liboqs & measured/liboqs-Colab \\
+ML-DSA-65 timing & liboqs & measured/liboqs-Colab \\
+Message rate & $1.0\text{ /s}$ & assumed \\
+QKD bits/message & 256 & assumed \\
+Transport latency & 3.25 ms & assumed \\
+Hash latency & 0.01 ms & assumed \\
+CVSS zone values & analyst-assessed & assumed \\
+Monte Carlo trials & 500 & simulated \\
+ZPI & proposed metric & derived \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\end{table}
+
+\section{Statistical Validation Summary}
+Table~\ref{tab:stat_summary} summarizes the statistical validation framework applied in this revision.
+
+\begin{table}[htbp]
+\caption{STATISTICAL VALIDATION SUMMARY (CORRECTED FRAMEWORK)}
+\label{tab:stat_summary}
+\begin{center}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{cccc}
+\toprule
+\textbf{Test} & \textbf{Statistic} & \textbf{p-value} & \textbf{Result} \\
+\midrule
+Friedman (4 cfg., 20 blocks) & $\chi^2=55.83$ & $4.6\times 10^{-12}$ & Significant \\
+Wilcoxon (cls. vs. hybrid) & paired, $d=1.60$ & $4.4\times 10^{-5}$ & Significant \\
+Permutation (cls. vs. hybrid) & 5,000 iter. & $1.0\times 10^{-4}$ & Significant \\
+Residual-factor sensitivity ($\pm$30\%) & 7/7 rank preserved & --- & Robust \\
+Multiplicative-scale sensitivity & 5/5 rank preserved & --- & Robust \\
+ZPI vs. inverse CVSS ($n=4$) & Pearson $r=1.00$ & $8.8\times 10^{-8}$ & Exploratory / circular \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\end{table}
+
+\section{Limitations and Future Work}
+\label{sec:limitations}
+Five limitations bound the claims made here. First, per-attack mitigation factors remain parameterized from published threat literature rather than measured against a live SMR testbed; two independent sensitivity analyses (Section~\ref{sec:methodology}-I) show the hybrid ranking is robust to $\pm 30\%$ perturbation and to multiplicative rescaling, but field validation remains necessary, and the reported 63.8\% (block-level) / 75.2\% (full-simulation) ASR reductions should both be read as relative, model-based estimates rather than certified field measurements. Second, PQC timings are liboqs-measured on general-purpose hardware rather than target PLC/RTU platforms; embedded benchmarks on constrained hardware \cite{ref19} suggest ML-KEM/ML-DSA remain practical there, but this should be re-verified directly on this architecture. Third, the ZPI--CVSS construct-validity check (Section~\ref{sec:methodology}-F) uses only four independent zone boundaries in a single reference topology and is partly circular by construction, since both metrics increase monotonically with the same underlying severity assumptions used to build the system model; the near-perfect $n=4$ correlation should not be read as independent validation, and generalization requires additional independent zones/topologies or an external severity benchmark. Fourth, the finite-statistical decoy-state correction in this revision (Section~\ref{sec:methodology}-B) is itself a modeling choice --- a block-simulation rather than an experimentally measured photon statistic --- and the true single-photon-certified fraction on real SMR-relevant hardware should be measured directly. Fifth, the key-resource scalability projection (Section~\ref{sec:methodology}-J) extrapolates from a four-boundary reference topology under fixed per-zone traffic assumptions; real ICS polling patterns, burst traffic, and zone-count growth beyond 20 have not been characterized. This paper also addresses the key-establishment and authentication layer only --- anomaly-detection integration remains out of scope. Future work includes an FPGA/QKD-hardware testbed integration following the Berlin OpenQKD precedent \cite{ref3}, mapping the hybrid session-key layer onto SMR-relevant field protocols (Modbus/TCP, OPC-UA), NRC RG 5.71-aligned regulatory review, and an experimentally measured (rather than simulated) finite-statistical decoy-state key rate.
+
+\section{Conclusion}
+This paper developed and re-validated a hybrid QKD+PQC security architecture for a five-zone, IEC 62443-aligned SMR instrumentation and control network, correcting three methodological issues identified after the initial version: an overly optimistic decoy-state key-rate estimate, a pseudo-replicated statistical test, and an undecomposed, unaudited protection metric. Using a finite-statistical two-decoy WCP source combined with ML-KEM-768 encapsulation and ML-DSA-65 authentication via $K=\text{SHA3-256}(K_{\text{QKD}} \parallel K_{\text{PQC}})$, the hybrid construction achieves a mean Zone Protection Index of 1.74 across four boundaries and a 63.8\% relative reduction in mean attack success rate versus a classical RSA/AES baseline under a corrected, non-pseudo-replicated Friedman-test framework ($\chi^2=55.83, p=4.6\times 10^{-12}$), corroborated by an independent bootstrap Monte Carlo estimate of 75.2\% and robust across two independent sensitivity analyses. A naive per-message QKD key draw, using the revised and more conservative finite-statistical key rate, was found to violate the 10~ms Z1$\rightarrow$Z2 control-loop deadline by 38.5~ms --- substantially larger than previously reported; amortizing key delivery across a session resolves this with a 6.46~ms margin and no additional hardware. Rather than reporting ZPI's single most favorable validation statistic, we decomposed it into five auditable sub-scores, added a bounded diagnostic variant validated by a 5,000-trial robustness simulation, and reported its near-perfect correlation with inverse CVSS severity as exploratory and partly circular rather than as confirmatory external validation. A new key-resource scalability projection further indicates the QKD layer, as parameterized, remains key-sufficient up to roughly 15 zones. These results indicate hybrid QKD+PQC key establishment is both cryptographically beneficial and operationally compatible with the real-time constraints of nuclear SMR I\&C, provided key-management architecture --- and the statistical and provenance rigor applied to validating it --- are treated as first-class design concerns.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
