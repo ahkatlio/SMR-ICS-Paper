@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.8.11)  19 AUG 2026 00:00
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.8.11)  25 AUG 2026 23:11
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -346,21 +346,21 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
--- Lines per column: 56 (exact).
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+-- Lines per column: 59 (approximate, difference = 5.7583pt).
 (/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count314
@@ -383,14 +383,14 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-LaTeX Font Info:    Calculating math sizes for size <11> on input line 59.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 59.
+LaTeX Font Info:    Calculating math sizes for size <11> on input line 64.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 64.
 
 
 (/usr/share/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 59.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 64.
 
 
 (/usr/share/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -400,258 +400,62 @@ onts/enc/dvips/base/8r.enc}
 
 
 ]
-Underfull \hbox (badness 1460) in paragraph at lines 81--82
-\OT1/ptm/m/n/10 establishment layer with a zone-segmented, IEC 62443-
+<Images/Picture1.png, id=11, 989.6172pt x 1235.0943pt>
+File: Images/Picture1.png Graphic file (type png)
+<use Images/Picture1.png>
+Package pdftex.def Info: Images/Picture1.png  used on input line 89.
+(pdftex.def)             Requested size: 163.79846pt x 204.42253pt.
+<Images/Picture2.png, id=12, 188.20313pt x 322.20375pt>
+File: Images/Picture2.png Graphic file (type png)
+<use Images/Picture2.png>
+Package pdftex.def Info: Images/Picture2.png  used on input line 120.
+(pdftex.def)             Requested size: 138.60077pt x 237.30118pt.
+
+Underfull \hbox (badness 2653) in paragraph at lines 125--126
+[]\OT1/ptm/m/n/10 Fig. 2[] traces the pipeline from the five-zone SMR
  []
 
-
-Underfull \hbox (badness 4981) in paragraph at lines 90--91
-[]\OT1/ptm/b/n/8 Gap ad-dressed
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 92--92
-[]\OT1/ptm/m/n/8 Hybrid
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 92--92
-[]\OT1/ptm/m/n/8 Garms [2],
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 92--92
-\OT1/ptm/m/n/8 Zeng [3],
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 92--92
-[]\OT1/ptm/m/n/8 FPGA hy-brid
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 92--92
-\OT1/ptm/m/n/8 QKD+ML-KEM;
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 92--92
-\OT1/ptm/m/n/8 Open-QKD field
- []
-
-
-Underfull \hbox (badness 1360) in paragraph at lines 92--93
-[]\OT1/ptm/m/n/8 No ICS/SCADA
- []
-
-
-Underfull \hbox (badness 1642) in paragraph at lines 92--93
-\OT1/ptm/m/n/8 con-text or zone
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 94--94
-[]\OT1/ptm/m/n/8 PQC for
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 94--94
-[]\OT1/ptm/m/n/8 CISA/DHS
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 94--94
-\OT1/ptm/m/n/8 [1], Oliva
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 94--94
-\OT1/ptm/m/n/8 del Moral
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 94--94
-[]\OT1/ptm/m/n/8 OT as PQC-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 94--94
-\OT1/ptm/m/n/8 migration lag-gard;
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 94--94
-\OT1/ptm/m/n/8 ML-KEM/ML-DSA
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 96--96
-[]\OT1/ptm/m/n/8 Son [6],
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 96--96
-\OT1/ptm/m/n/8 PNNL/INL
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 96--96
-[]\OT1/ptm/m/n/8 AES base-line
- []
-
-
-Underfull \hbox (badness 5893) in paragraph at lines 96--96
-\OT1/ptm/m/n/8 la-tency; reg-u-la-tory
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 96--96
-\OT1/ptm/m/n/8 gap; threat
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 96--97
-[]\OT1/ptm/m/n/8 No de-ploy-able
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 96--97
-\OT1/ptm/m/n/8 QKD+PQC
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 98--98
-[]\OT1/ptm/m/n/8 NIST [9]--
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 98--98
-[]\OT1/ptm/m/n/8 Finalized FIPS
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 98--99
-[]\OT1/ptm/m/n/8 Primary
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 98--99
-\OT1/ptm/m/n/8 stan-dards
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 98--99
-\OT1/ptm/m/n/8 im-ple-mented
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 100--100
-[]\OT1/ptm/m/n/8 Decoy-state
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 100--100
-[]\OT1/ptm/m/n/8 Lo [12],
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 100--100
-\OT1/ptm/m/n/8 Curty [13],
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 100--100
-[]\OT1/ptm/m/n/8 Finite-key bounds
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 100--100
-\OT1/ptm/m/n/8 for WCP de-coy
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 100--101
-[]\OT1/ptm/m/n/8 Adapted to
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 100--101
-\OT1/ptm/m/n/8 short-distance
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 100--101
-\OT1/ptm/m/n/8 ICS regime
- []
-
-
-Underfull \hbox (badness 1552) in paragraph at lines 100--101
-\OT1/ptm/m/n/8 with finite-block
- []
-
-<Images/Methodology.PNG, id=11, 963.6pt x 542.025pt>
-File: Images/Methodology.PNG Graphic file (type png)
-<use Images/Methodology.PNG>
-Package pdftex.def Info: Images/Methodology.PNG  used on input line 134.
-(pdftex.def)             Requested size: 252.0pt x 141.75023pt.
-
-Underfull \hbox (badness 2653) in paragraph at lines 139--140
-[]\OT1/ptm/m/n/10 Fig. 1[] traces the pipeline from the five-zone SMR
- []
-
-[2]
-<Images/decoy state.png, id=21, 570.933pt x 354.123pt>
-File: Images/decoy state.png Graphic file (type png)
-<use Images/decoy state.png>
-Package pdftex.def Info: Images/decoy state.png  used on input line 185.
-(pdftex.def)             Requested size: 252.0pt x 156.3063pt.
- [3 <./Images/Methodology.PNG> <./Images/decoy state.png>]
-Underfull \hbox (badness 2846) in paragraph at lines 219--220
-\OML/cmm/m/it/10 K[]$ \OT1/ptm/m/n/10 and an ML-KEM-768 en-cap-su-la-tion/decap
-sulation
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 251--252
-[]\OT1/ptm/m/n/10 The full sub-score de-com-po-si-tion
- []
-
-<Images/zone protection index.png, id=28, 570.933pt x 354.123pt>
-File: Images/zone protection index.png Graphic file (type png)
-<use Images/zone protection index.png>
-Package pdftex.def Info: Images/zone protection index.png  used on input line 2
-56.
-(pdftex.def)             Requested size: 252.0pt x 156.3063pt.
-[4]
-<Images/fig2_latency_amortization.png, id=34, 498.4221pt x 295.8252pt>
-File: Images/fig2_latency_amortization.png Graphic file (type png)
-<use Images/fig2_latency_amortization.png>
-Package pdftex.def Info: Images/fig2_latency_amortization.png  used on input li
-ne 293.
-(pdftex.def)             Requested size: 252.0pt x 149.56883pt.
- [5 <./Images/zone protection index.png> <./Images/fig2_latency_amortization.pn
-g>]
-<Images/fig3_attack_asr_ci.png, id=40, 498.1812pt x 295.5843pt>
-File: Images/fig3_attack_asr_ci.png Graphic file (type png)
-<use Images/fig3_attack_asr_ci.png>
-Package pdftex.def Info: Images/fig3_attack_asr_ci.png  used on input line 383.
-
-(pdftex.def)             Requested size: 252.0pt x 149.51921pt.
-<Images/fig5_threat_sensitivity.png, id=41, 498.1812pt x 296.0661pt>
-File: Images/fig5_threat_sensitivity.png Graphic file (type png)
-<use Images/fig5_threat_sensitivity.png>
-Package pdftex.def Info: Images/fig5_threat_sensitivity.png  used on input line
- 392.
-(pdftex.def)             Requested size: 252.0pt x 149.76292pt.
- [6 <./Images/fig3_attack_asr_ci.png>]
-<Images/fig6_scalability.png, id=49, 498.4221pt x 296.0661pt>
-File: Images/fig6_scalability.png Graphic file (type png)
-<use Images/fig6_scalability.png>
-Package pdftex.def Info: Images/fig6_scalability.png  used on input line 425.
-(pdftex.def)             Requested size: 252.0pt x 149.69063pt.
- [7 <./Images/fig5_threat_sensitivity.png> <./Images/fig6_scalability.png>] (./
-main.bbl [8]
-Underfull \hbox (badness 1688) in paragraph at lines 112--116
+[2 <./Images/Picture1.png (PNG copy)> <./Images/Picture2.png>]
+<Images/Picture3.png, id=25, 225.4824pt x 140.2038pt>
+File: Images/Picture3.png Graphic file (type png)
+<use Images/Picture3.png>
+Package pdftex.def Info: Images/Picture3.png  used on input line 217.
+(pdftex.def)             Requested size: 201.60077pt x 125.36073pt.
+ [3 <./Images/Picture3.png>]
+<Images/Picture4.png, id=30, 243.91125pt x 145.14224pt>
+File: Images/Picture4.png Graphic file (type png)
+<use Images/Picture4.png>
+Package pdftex.def Info: Images/Picture4.png  used on input line 299.
+(pdftex.def)             Requested size: 201.60077pt x 119.96529pt.
+<Images/Picture5.png, id=31, 225.84375pt x 145.9854pt>
+File: Images/Picture5.png Graphic file (type png)
+<use Images/Picture5.png>
+Package pdftex.def Info: Images/Picture5.png  used on input line 346.
+(pdftex.def)             Requested size: 163.79846pt x 105.88458pt.
+ [4 <./Images/Picture4.png> <./Images/Picture5.png>]
+<Images/Picture6.png, id=39, 225.84375pt x 133.6995pt>
+File: Images/Picture6.png Graphic file (type png)
+<use Images/Picture6.png>
+Package pdftex.def Info: Images/Picture6.png  used on input line 390.
+(pdftex.def)             Requested size: 201.60077pt x 119.3553pt.
+<Images/Picture7.png, id=40, 225.7233pt x 182.1204pt>
+File: Images/Picture7.png Graphic file (type png)
+<use Images/Picture7.png>
+Package pdftex.def Info: Images/Picture7.png  used on input line 399.
+(pdftex.def)             Requested size: 138.60077pt x 111.8269pt.
+<Images/Picture8.png, id=41, 225.84375pt x 114.54794pt>
+File: Images/Picture8.png Graphic file (type png)
+<use Images/Picture8.png>
+Package pdftex.def Info: Images/Picture8.png  used on input line 408.
+(pdftex.def)             Requested size: 163.79846pt x 83.0827pt.
+<Images/Picture9.png, id=42, 225.84375pt x 133.6995pt>
+File: Images/Picture9.png Graphic file (type png)
+<use Images/Picture9.png>
+Package pdftex.def Info: Images/Picture9.png  used on input line 419.
+(pdftex.def)             Requested size: 189.0pt x 111.8947pt.
+ [5 <./Images/Picture6.png> <./Images/Picture7.png> <./Images/Picture8.png> <./
+Images/Picture9.png>] (./main.bbl
+Underfull \hbox (badness 1688) in paragraph at lines 107--111
 \OT1/ptm/m/n/8 T. Cronin, P. G. Evans, and S. Chatzi-dakis, ``Demon-stra-tion o
 f
  []
@@ -668,39 +472,38 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[9
-
-] (./main.aux)
+[6] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 5594 strings out of 469515
- 89159 string characters out of 5470807
- 520684 words of memory out of 5000000
- 34164 multiletter control sequences out of 15000+600000
- 674563 words of font info for 131 fonts, out of 8000000 for 9000
+ 5616 strings out of 469515
+ 89117 string characters out of 5470807
+ 511718 words of memory out of 5000000
+ 34187 multiletter control sequences out of 15000+600000
+ 672978 words of font info for 129 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 57i,14n,65p,2467b,449s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/
-texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/font
-s/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmmi8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr
-10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/sha
-re/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texmf-dist/fo
-nts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texmf-dist/fonts/type1/public
-/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/c
-msy6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/
-share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf-dis
-t/fonts/type1/urw/times/utmb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times
-/utmbi8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/shar
-e/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (9 pages, 774114 bytes).
+ 57i,14n,65p,1736b,447s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmmi7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+mi8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/s
+hare/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmr8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/c
+msy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr
+/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf-dist/fonts/type1/
+urw/times/utmb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><
+/usr/share/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texmf-dist/f
+onts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (6 pages, 1120730 bytes).
 PDF statistics:
- 130 PDF objects out of 1000 (max. 8388607)
- 72 compressed objects within 1 object stream
+ 127 PDF objects out of 1000 (max. 8388607)
+ 67 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 36 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 46 words of extra memory for PDF output out of 10000 (max. 10000000)
 
