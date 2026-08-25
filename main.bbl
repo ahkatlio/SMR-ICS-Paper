@@ -103,23 +103,23 @@ M.~Tomamichel, C.~C.-W. Lim, N.~Gisin, and R.~Renner, ``Tight finite-key
   toshiba demonstrate first cross-state quantum key distribution over live
   commercial metro fiber network,'' Toshiba press release, Dec. 2025.
 
-\bibitem{ref24}
-M.~Stanley, Y.~Gui, D.~Unnikrishnan, S.~R.~G. Hall, and I.~Fatadin, ``Recent
-  progress in quantum key distribution network deployments and standards,''
-  \emph{Journal of Physics: Conference Series}, vol. 2416, p. 012001, 2022.
-
 \bibitem{ref25}
 K.~Gkouliaras, V.~Theos, T.~Miller, B.~Jowers, G.~Kennedy, A.~Grant, T.~Cronin,
   P.~G. Evans, and S.~Chatzidakis, ``Demonstration of quantum-secure
   communications in a nuclear reactor,'' \emph{arXiv preprint
   arXiv:2505.17502}, 2025.
 
+\bibitem{ref21}
+{European Telecommunications Standards Institute}, ``Quantum key distribution
+  (qkd); application interface,'' ETSI, Group Specification GS QKD 004, 2020.
+
 \bibitem{ref19}
 R.~Chhetri, ``Benchmarking nist-standardised ml-kem and ml-dsa on arm
   cortex-m0+,'' \emph{arXiv preprint arXiv:2603.19340}, 2026.
 
-\bibitem{ref21}
-{European Telecommunications Standards Institute}, ``Quantum key distribution
-  (qkd); application interface,'' ETSI, Group Specification GS QKD 004, 2020.
+\bibitem{ref24}
+M.~Stanley, Y.~Gui, D.~Unnikrishnan, S.~R.~G. Hall, and I.~Fatadin, ``Recent
+  progress in quantum key distribution network deployments and standards,''
+  \emph{Journal of Physics: Conference Series}, vol. 2416, p. 012001, 2022.
 
 \end{thebibliography}
