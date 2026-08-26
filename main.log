@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.8.11)  25 AUG 2026 23:11
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.8.11)  26 AUG 2026 21:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -405,54 +405,54 @@ File: Images/Picture1.png Graphic file (type png)
 <use Images/Picture1.png>
 Package pdftex.def Info: Images/Picture1.png  used on input line 89.
 (pdftex.def)             Requested size: 163.79846pt x 204.42253pt.
-<Images/Picture2.png, id=12, 188.20313pt x 322.20375pt>
+<Images/Picture2.png, id=12, 469.755pt x 816.80156pt>
 File: Images/Picture2.png Graphic file (type png)
 <use Images/Picture2.png>
 Package pdftex.def Info: Images/Picture2.png  used on input line 120.
-(pdftex.def)             Requested size: 138.60077pt x 237.30118pt.
+(pdftex.def)             Requested size: 138.60077pt x 240.99176pt.
 
 Underfull \hbox (badness 2653) in paragraph at lines 125--126
 []\OT1/ptm/m/n/10 Fig. 2[] traces the pipeline from the five-zone SMR
  []
 
 [2 <./Images/Picture1.png (PNG copy)> <./Images/Picture2.png>]
-<Images/Picture3.png, id=25, 225.4824pt x 140.2038pt>
+<Images/Picture3.png, id=25, 570.933pt x 354.123pt>
 File: Images/Picture3.png Graphic file (type png)
 <use Images/Picture3.png>
 Package pdftex.def Info: Images/Picture3.png  used on input line 217.
-(pdftex.def)             Requested size: 201.60077pt x 125.36073pt.
+(pdftex.def)             Requested size: 201.60077pt x 125.0418pt.
  [3 <./Images/Picture3.png>]
-<Images/Picture4.png, id=30, 243.91125pt x 145.14224pt>
+<Images/Picture4.png, id=30, 498.663pt x 296.307pt>
 File: Images/Picture4.png Graphic file (type png)
 <use Images/Picture4.png>
 Package pdftex.def Info: Images/Picture4.png  used on input line 299.
-(pdftex.def)             Requested size: 201.60077pt x 119.96529pt.
-<Images/Picture5.png, id=31, 225.84375pt x 145.9854pt>
+(pdftex.def)             Requested size: 201.60077pt x 119.79117pt.
+<Images/Picture5.png, id=31, 570.933pt x 354.123pt>
 File: Images/Picture5.png Graphic file (type png)
 <use Images/Picture5.png>
 Package pdftex.def Info: Images/Picture5.png  used on input line 346.
-(pdftex.def)             Requested size: 163.79846pt x 105.88458pt.
+(pdftex.def)             Requested size: 163.79846pt x 101.59613pt.
  [4 <./Images/Picture4.png> <./Images/Picture5.png>]
-<Images/Picture6.png, id=39, 225.84375pt x 133.6995pt>
+<Images/Picture6.png, id=39, 498.663pt x 296.307pt>
 File: Images/Picture6.png Graphic file (type png)
 <use Images/Picture6.png>
 Package pdftex.def Info: Images/Picture6.png  used on input line 390.
-(pdftex.def)             Requested size: 201.60077pt x 119.3553pt.
-<Images/Picture7.png, id=40, 225.7233pt x 182.1204pt>
+(pdftex.def)             Requested size: 201.60077pt x 119.79117pt.
+<Images/Picture7.png, id=40, 714.7503pt x 440.847pt>
 File: Images/Picture7.png Graphic file (type png)
 <use Images/Picture7.png>
 Package pdftex.def Info: Images/Picture7.png  used on input line 399.
-(pdftex.def)             Requested size: 138.60077pt x 111.8269pt.
-<Images/Picture8.png, id=41, 225.84375pt x 114.54794pt>
+(pdftex.def)             Requested size: 138.60077pt x 85.48384pt.
+<Images/Picture8.png, id=41, 498.663pt x 296.307pt>
 File: Images/Picture8.png Graphic file (type png)
 <use Images/Picture8.png>
 Package pdftex.def Info: Images/Picture8.png  used on input line 408.
-(pdftex.def)             Requested size: 163.79846pt x 83.0827pt.
-<Images/Picture9.png, id=42, 225.84375pt x 133.6995pt>
+(pdftex.def)             Requested size: 163.79846pt x 97.32948pt.
+<Images/Picture9.png, id=42, 498.663pt x 296.307pt>
 File: Images/Picture9.png Graphic file (type png)
 <use Images/Picture9.png>
 Package pdftex.def Info: Images/Picture9.png  used on input line 419.
-(pdftex.def)             Requested size: 189.0pt x 111.8947pt.
+(pdftex.def)             Requested size: 189.0pt x 112.30394pt.
  [5 <./Images/Picture6.png> <./Images/Picture7.png> <./Images/Picture8.png> <./
 Images/Picture9.png>] (./main.bbl
 Underfull \hbox (badness 1688) in paragraph at lines 107--111
@@ -481,7 +481,7 @@ L3 programming layer <2026-01-19>
 Here is how much of TeX's memory you used:
  5616 strings out of 469515
  89117 string characters out of 5470807
- 511718 words of memory out of 5000000
+ 511692 words of memory out of 5000000
  34187 multiletter control sequences out of 15000+600000
  672978 words of font info for 129 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
@@ -500,7 +500,7 @@ st/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf-dist/fonts/type1/
 urw/times/utmb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><
 /usr/share/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texmf-dist/f
 onts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (6 pages, 1120730 bytes).
+Output written on main.pdf (6 pages, 1176015 bytes).
 PDF statistics:
  127 PDF objects out of 1000 (max. 8388607)
  67 compressed objects within 1 object stream
