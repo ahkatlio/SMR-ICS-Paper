@@ -68,7 +68,7 @@ Small Modular Reactors (SMRs) are built for multi-decade service lives that will
 \end{abstract}
 
 \begin{IEEEkeywords}
-quantum key distribution, post-quantum cryptography, hybrid cryptography, small modular reactor, industrial control systems, BB84, decoy state, ML-KEM, ML-DSA, IEC 62443, Zone Protection Index
+quantum key distribution, post-quantum cryptography, hybrid cryptography, small modular reactor, industrial control systems, decoy state, Zone Protection Index
 \end{IEEEkeywords}
 
 \section{Introduction}
@@ -76,18 +76,19 @@ Small Modular Reactors (SMRs) pair compact, factory-fabricated reactor units wit
 
 QKD offers information-theoretic security rooted in single-photon physics  but has limited authentication scalability and requires dedicated optical hardware. PQC offers scalable, software-only key establishment secured against known quantum algorithms, but rests on computational hardness assumptions. Combining these two in a single authenticated key exchange yields a system broken only if both the quantum channel and the lattice problem are simultaneously compromised \cite{ref1,ref2,ref3}. This paper applies that hybrid principle to a five-zone, IEC 62443-segmented SMR I\&C architecture with per-zone control-loop deadlines from 10 ms to 2 s.
 
+Recent work demonstrates hybrid QKD+PQC key exchange through FPGA implementations, composable security proofs, and an OpenQKD field trial \cite{ref1,ref2,ref3}; separately, CISA/DHS guidance and embedded benchmarks describe PQC migration for OT/ICS hardware \cite{ref4,ref5}, and nuclear-ICS studies establish AES-baseline latency, regulatory gaps, and threat taxonomies \cite{ref6,ref9}. NIST finalized the PQC standards used here (FIPS 203/204/205) \cite{ref10}, and finite-key decoy-state bounds are adapted from established QKD security analyses \cite{ref13,ref15,ref16,ref17}. No prior work combines a hybrid QKD+PQC key-establishment layer with a zone-segmented, IEC 62443-aligned nuclear I\&C architecture, an explicit real-time latency budget, and provenance-audited, pseudo-replication-corrected statistical validation: the gap this paper addresses.
+
 This paper's key contributions are: (1) a finite-statistical two-decoy state weak-coherent-pulse QKD model that is more conservative and realistic than traditional decoy-state estimates, (2) a hybrid QKD+PQC session-key layer with amortized per-message latency below the strictest 10 ms control-loop deadline described by IEC 62443, (3) a decomposed Zone Protection Index with provenance-audited statistical validation, (4) a key-resource scalability analysis for larger multi-zone networks, and (5) reduction of mean attack success rate by 63.8\% relative to a classical RSA/AES baseline, under the paired block-level Monte Carlo analysis.
 
-\section{Related Work}
-Recent work demonstrates hybrid QKD+PQC key exchange through FPGA implementations, composable security proofs, and an OpenQKD field trial \cite{ref1,ref2,ref3}; separately, CISA/DHS guidance and embedded benchmarks describe PQC migration for OT/ICS hardware \cite{ref4,ref5}, and nuclear-ICS studies establish AES-baseline latency, regulatory gaps, and threat taxonomies \cite{ref6,ref7,ref9}. NIST finalized the PQC standards used here (FIPS 203/204/205) \cite{ref10,ref11,ref12}, and finite-key decoy-state bounds are adapted from established QKD security analyses \cite{ref13,ref15,ref16,ref17}. No prior work combines a hybrid QKD+PQC key-establishment layer with a zone-segmented, IEC 62443-aligned nuclear I\&C architecture, an explicit real-time latency budget, and provenance-audited, pseudo-replication-corrected statistical validation: the gap this paper addresses.
+Rest of the paper is organized as follows: Section~\ref{sec:system_model} describes the five-zone SMR I\&C architecture and its inter-zone boundaries. Section~\ref{sec:methodology} details the methodology of our work. Section~\ref{sec:results} presents the results of the statistical validation and scalability analysis. Section~\ref{sec:conclusion} concludes with a summary of findings and future work.
 
 \section{System Model}
 \label{sec:system_model}
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.65\columnwidth]{Images/Picture1.png}
-\caption{Five-zone SMR I\&C architecture aligned to IEC 62443 security zones, showing target security levels (SL) and the enforced conduits protected by the hybrid QKD+PQC session-key layer at each inter-zone boundary.}
+\includegraphics[width=\columnwidth]{Images/Picture1.png}
+\caption{Five-zone SMR I\&C architecture aligned to IEC 62443 security zones.}
 \label{fig:architecture}
 \end{figure}
 
@@ -117,7 +118,7 @@ Z4$\rightarrow$Z5 & Enterprise $\rightarrow$ DMZ & 0.67 / 0.75 & 2000 ms \\
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.55\columnwidth]{Images/Picture2.png}
+\includegraphics[width=\columnwidth]{Images/Picture2.png}
 \caption{Overview of the hybrid QKD+PQC evaluation methodology and processing pipeline.}
 \label{fig:pipeline}
 \end{figure}
@@ -126,7 +127,7 @@ Fig.~\ref{fig:pipeline} traces the pipeline from the five-zone SMR system model,
 
 \subsection{Finite-Key BB84 Channel and Decoy-State Extension}
 
-Each boundary is modeled as a dedicated SMF-28 fiber link with a composable security parameter $\varepsilon = 10^{-10}$; the finite-key secret length follows a Leftover-Hash-Lemma / smooth-entropy construction, and the protocol aborts if measured QBER exceeds the 11\% BB84 security threshold. Because an idealized single-photon source is not achievable in practice, a two-decoy (vacuum+weak) weak-coherent-pulse (WCP) protocol is modeled with signal intensity $\mu = 0.6$. This revision replaces the previous closed-form Azuma-bound estimate with a finite-statistical block simulation over a $10^{9}$-pulse acquisition block ($\approx$ 1000 s at 1 MHz).
+Each boundary is modeled as a dedicated SMF-28 fiber link with a composable security parameter $\varepsilon = 10^{-10}$; the finite-key secret length follows a Leftover-Hash-Lemma / smooth-entropy construction, and the protocol aborts if measured QBER exceeds the 11\% BB84 security threshold. Because an idealized single-photon source is not achievable in practice, a two-decoy (vacuum+weak) weak-coherent-pulse (WCP) protocol is modeled with signal intensity $\mu = 0.6$. A finite-statistical block simulation over a $10^{9}$-pulse acquisition block ($\approx$ 1000 s at 1 MHz). The channel transmittance and binary entropy function follow the finite-key security bounds of \cite{ref16}:
 
 \begin{equation}
 \eta(L) = 10^{-\alpha L/10} \cdot \eta_{\text{det}}
@@ -138,7 +139,7 @@ h_2(x) = -\left[x \log_2 x + (1-x)\log_2(1-x)\right]
 \label{eq:binary_entropy}
 \end{equation}
 
-Click (detection-gain) probability and quantum bit-error rate (QBER) for a phase-randomized weak coherent pulse of intensity $\mu$ are then:
+Click (detection-gain) probability and quantum bit-error rate (QBER) for a phase-randomized weak coherent pulse of intensity $\mu$, adapted from the decoy-state formalism of \cite{ref13}, are then:
 
 \begin{equation}
 Q(\mu,\eta) = 1 - (1-p_{\text{dark}})\,e^{-\eta\mu}
@@ -150,7 +151,7 @@ E(\mu,\eta) = \frac{0.5\,p_{\text{dark}} + e_{\text{opt}}(1-e^{-\eta\mu})}{Q(\mu
 \label{eq:qber}
 \end{equation}
 
-A Hoeffding-type concentration bound converts every simulated observed frequency into a conservative confidence interval before it enters the key-length formulas:
+A Hoeffding-type concentration bound, following \cite{ref16}, converts every simulated observed frequency into a conservative confidence interval before it enters the key-length formulas:
 
 \begin{equation}
 \delta(n,\varepsilon) = \sqrt{\ln(2/\varepsilon)/2n}
@@ -162,14 +163,14 @@ A Hoeffding-type concentration bound converts every simulated observed frequency
 \label{eq:conf_interval}
 \end{equation}
 
-The conservative simulation-level secret-key length for the idealized single-photon reference case follows a Leftover-Hash-Lemma construction (this is a computational benchmark, not a full composable-security proof):
+The conservative simulation-level secret-key length for the idealized single-photon reference case follows the Leftover-Hash-Lemma construction of \cite{ref16} (this is a computational benchmark, not a full composable-security proof):
 
 \begin{equation}
 \ell_{\text{ideal}} = n_Z\left[1-h_2(e_X^U)\right] - f_{\text{EC}}\,n_Z\,h_2(e_Z^U) - \Delta_{\text{fin}}
 \label{eq:ideal_key_length}
 \end{equation}
 
-For the practical two-decoy WCP case (signal $\mu = 0.6$, weak decoy $\nu = 0.1$, vacuum $\omega = 0$), the vacuum+weak-decoy analysis yields the single-photon yield and error-rate bounds used in the key-rate estimate:
+For the practical two-decoy WCP case (signal $\mu = 0.6$, weak decoy $\nu = 0.1$, vacuum $\omega = 0$), the vacuum+weak-decoy analysis, following the finite-key bounds of \cite{ref16}, yields the single-photon yield and error-rate bounds used in the key-rate estimate:
 
 \begin{equation}
 Y_1^L \geq \frac{\mu}{\mu\nu-\nu^2}\left[Q_\nu^L e^\nu - \frac{\nu^2}{\mu^2}Q_\mu^U e^\mu - \left(1-\frac{\nu^2}{\mu^2}\right)Y_0^U\right]
@@ -214,7 +215,7 @@ Z4$\rightarrow$Z5 & 8.0 & 27,069.7 & 3,113.0 & 11.50\% \\
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.80\columnwidth]{Images/Picture3.png}
+\includegraphics[width=0.8\columnwidth]{Images/Picture3.png}
 \caption{Finite-statistical secret key rate: ideal single-photon vs. two-decoy WCP source, per boundary.}
 \label{fig:key_rate}
 \end{figure}
@@ -251,7 +252,7 @@ ML-DSA-65 & verify & 0.0631 \\
 
 \subsection{Latency Model and Key Amortization}
 
-QKD session establishment runs continuously in the background; ICS messages instead draw pre-generated key material from a hardware security module. The QKD link is modeled as a background key source feeding a key-management pool (ETSI GS QKD 004 style), decoupling key acquisition time from per-message latency:
+QKD session establishment runs continuously in the background; ICS messages instead draw pre-generated key material from a hardware security module. The QKD link is modeled as a background key source feeding a key-management pool, decoupling key acquisition time from per-message latency, following the key-delivery architecture of \cite{ref21}:
 
 \begin{equation}
 R_{\text{demand}} = b_{\text{key}}\,\lambda_m
@@ -273,7 +274,7 @@ L_{\text{msg}} = L_{\text{transport}} + L_{\text{KEM}} + L_{\text{DSA}} + L_{\te
 \label{eq:message_latency}
 \end{equation}
 
-Using the revised WCP key rate (5,698.0 bps at Z1$\rightarrow$Z2), a naive per-message draw of a fresh 256-bit key costs 44.93 ms, pushing total naive latency to 49.59 ms against the 10 ms Z1$\rightarrow$Z2 deadline, a 39.59 ms violation, substantially larger than the 2.48 ms violation reported previously because the finite-statistical key rate is lower than the earlier decoy-state estimate. Following TLS 1.3 session resumption and ETSI GS QKD 004 pre-loaded key buffers \cite{ref21}, amortizing the key-delivery cost once per session drives amortized latency down to 4.67 ms at every boundary, resolving all deadline violations with margins from 6.46 ms up to 1996.46 ms (Table~\ref{tab:latency}, Fig.~\ref{fig:latency}). QKD acquisition itself ($\approx$ 1000 s per finite pulse block) is background service time and is never charged per message.
+Using the revised WCP key rate (5,698.0 bps at Z1$\rightarrow$Z2), a naive per-message draw of a fresh 256-bit key costs 44.93 ms, pushing total naive latency to 49.59 ms against the 10 ms Z1$\rightarrow$Z2 deadline, a 39.59 ms violation. Following TLS 1.3 session resumption and ETSI GS QKD 004 pre-loaded key buffers \cite{ref21}, amortizing the key-delivery cost once per session drives amortized latency down to 4.67 ms at every boundary, resolving all deadline violations with margins from 5.33 ms up to 1995.33 ms (Table~\ref{tab:latency}, Fig.~\ref{fig:latency}). QKD acquisition itself ($\approx$ 1000 s per finite pulse block) is background service time and is never charged per message.
 
 \begin{table}[htbp]
 \caption{LATENCY BUDGET BY BOUNDARY (NAIVE VS. AMORTIZED)}
@@ -296,14 +297,14 @@ Z4$\rightarrow$Z5 & 2000 ms & 86.91 & 4.67 & Yes \\
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.80\columnwidth]{Images/Picture4.png}
+\includegraphics[width=\columnwidth]{Images/Picture4.png}
 \caption{Effective per-message latency vs. number of messages sharing one session key. Amortization drives effective latency below 0.2 ms beyond $\approx$100 messages.}
 \label{fig:latency}
 \end{figure}
 
 \subsection{Decomposed Zone Protection Index (ZPI)}
 
-ZPI is defined as the ratio of a composite security score to the mean node vulnerability ($R_{\text{base}}$) of the two zones sharing a boundary. This revision decomposes the composite score into five auditable sub-scores (QKD channel security, PQC margin, key-management hygiene, latency-deadline fraction, and residual zone risk) rather than reporting a single opaque number, and adds a bounded [0,1] diagnostic variant for interpretability.
+ZPI is defined as the ratio of a composite security score to the mean node vulnerability ($R_{\text{base}}$) of the two zones sharing a boundary. This study decomposes the composite score into five auditable sub-scores (QKD channel security, PQC margin, key-management hygiene, latency-deadline fraction, and residual zone risk) rather than reporting a single opaque number, and adds a bounded [0,1] diagnostic variant for interpretability.
 
 \begin{equation}
 H_z = 0.6(1-\text{QBER}) + 0.4
@@ -343,14 +344,14 @@ Z4$\rightarrow$Z5 & 7.60 & 0.760 & 1.309 \\
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.65\columnwidth]{Images/Picture5.png}
+\includegraphics[width=0.8\columnwidth]{Images/Picture5.png}
 \caption{Proposed Zone Protection Index per inter-zone boundary against illustrative IEC 62443 SL-2/SL-3 reference thresholds.}
 \label{fig:zpi}
 \end{figure}
 
 \subsection{Threat Simulation and Corrected Statistical Methods}
 
-A Monte Carlo threat simulator draws trials per (attack type, configuration, boundary) combination across five attack types and four configurations: classical RSA/AES, PQC-only, QKD-only, and hybrid. This revision corrects a pseudo-replication error in the previous statistical analysis, which applied rank-sum tests directly to thousands of correlated individual draws. The corrected analysis instead computes one mean attack success rate (ASR) per (boundary, attack, configuration) cell (20 independent statistical blocks) and applies a Friedman test with paired Wilcoxon signed-rank tests and a 5,000-iteration permutation test as distribution-free cross-checks:
+A Monte Carlo threat simulator draws trials per (attack type, configuration, boundary) combination across five attack types and four configurations: classical RSA/AES, PQC-only, QKD-only, and hybrid. This study implements a pseudo-replication error in the statistical analysis, which applied rank-sum tests directly to thousands of correlated individual draws. The corrected analysis instead computes one mean attack success rate (ASR) per (boundary, attack, configuration) cell (20 independent statistical blocks) and applies a Friedman test with paired Wilcoxon signed-rank tests and a 5,000-iteration permutation test as distribution-free cross-checks:
 
 \begin{equation}
 d_{\text{paired}} = \frac{\text{mean}(x-y)}{\text{std}(x-y)}
@@ -387,7 +388,7 @@ Hybrid QKD+PQC & 0.0229 & 63.8\% \\
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.80\columnwidth]{Images/Picture6.png}
+\includegraphics[width=\columnwidth]{Images/Picture6.png}
 \caption{Threat-model Monte Carlo mean attack success rate (ASR) by configuration, with bootstrap 95\% confidence intervals.}
 \label{fig:asr}
 \end{figure}
@@ -396,7 +397,7 @@ Disaggregating the 20 boundary$\times$attack blocks (Fig.~\ref{fig:disaggregated
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.72\columnwidth]{Images/Picture7.png}
+\includegraphics[width=\columnwidth]{Images/Picture7.png}
 \caption{Mean attack success rate by attack type and configuration, disaggregated across all four inter-zone boundaries (20 boundary$\times$attack blocks).}
 \label{fig:disaggregated}
 \end{figure}
@@ -405,7 +406,7 @@ Two independent sensitivity analyses confirm this ranking is not an artifact of 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.65\columnwidth]{Images/Picture8.png}
+\includegraphics[width=\columnwidth]{Images/Picture8.png}
 \caption{Mean model-implied ASR by configuration under $\pm$30\% residual-factor perturbation.}
 \label{fig:sensitivity}
 \end{figure}
@@ -416,15 +417,16 @@ A scalability analysis projects the ratio of certified secret-key supply to sess
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.75\columnwidth]{Images/Picture9.png}
+\includegraphics[width=\columnwidth]{Images/Picture9.png}
 \caption{Projected key-sufficiency ratio vs. number of network zones, with illustrative key-sufficient threshold at ratio = 1.}
 \label{fig:scalability}
 \end{figure}
 
 \section{Statistical Validation Summary}
+\label{sec:results}
 Table~\ref{tab:stat_summary} summarizes the statistical validation framework applied throughout this study.
 
-\begin{table}[htbp]
+\begin{table}[h!]
 \caption{STATISTICAL VALIDATION SUMMARY}
 \label{tab:stat_summary}
 \begin{center}
@@ -445,11 +447,9 @@ ZPI vs. inverse CVSS ($n=4$) & $r=1.00$ & $8.8\times10^{-8}$ & Exploratory / cir
 \end{center}
 \end{table}
 
-\section{Limitations and Future Work}
-Five limitations bound the claims made here. Per-attack mitigation factors remain parameterized from published threat literature rather than measured on a live SMR testbed, though two independent sensitivity analyses show the hybrid ranking is robust to $\pm$30\% perturbation and multiplicative rescaling. PQC timings are liboqs-measured on general-purpose hardware rather than target PLC/RTU platforms, though embedded ARM Cortex-M0+ benchmarks \cite{ref19} suggest they remain practical there. The ZPI--CVSS correlation uses only four independent zone boundaries and is partly circular by construction, since both metrics increase monotonically with the same underlying severity assumptions; it should not be read as independent validation. The finite-statistical decoy-state correction is itself a modeling choice pending direct experimental measurement on SMR-relevant hardware. The key-resource scalability projection extrapolates from a four-boundary reference topology under fixed traffic assumptions; real ICS polling patterns and zone-count growth beyond 20 remain uncharacterized. Future work includes an FPGA/QKD-hardware testbed integration, mapping the hybrid session-key layer onto SMR-relevant field protocols (Modbus/TCP, OPC-UA), NRC RG 5.71-aligned regulatory review, and an experimentally measured finite-statistical decoy-state key rate.
-
 \section{Conclusion}
-This paper developed and validated a hybrid QKD+PQC security architecture for a five-zone, IEC 62443-aligned SMR instrumentation and control network. Using a finite-statistical two-decoy WCP source combined with ML-KEM-768 encapsulation and ML-DSA-65 authentication, the hybrid construction achieves a mean Zone Protection Index of 1.74 across four boundaries and a 63.8\% relative reduction in mean attack success rate versus a classical RSA/AES baseline under a corrected, non-pseudo-replicated Friedman-test framework ($\chi^2=55.83$, $p=4.6\times10^{-12}$), corroborated by an independent bootstrap estimate of 75.2\% and robust across two independent sensitivity analyses. A naive per-message QKD key draw, using the revised and more conservative finite-statistical key rate, was found to violate the 10 ms Z1$\rightarrow$Z2 control-loop deadline by 38.5 ms, substantially larger than previously reported; amortizing key delivery across a session resolves this with a 5.33 ms margin and no additional hardware. A new key-resource scalability projection further indicates the QKD layer, as parameterized, remains key-sufficient up to roughly 20 zones. These results indicate hybrid QKD+PQC key establishment is both cryptographically beneficial and operationally compatible with the real-time constraints of nuclear SMR I\&C, provided key-management architecture, and the statistical and provenance rigor applied to validating it, are treated as first-class design concerns.
+\label{sec:conclusion}
+This paper presented a provenance-audited hybrid QKD+PQC security architecture tailored to the multi-decade service lifecycles and real-time constraints of an IEC 62443-aligned SMR I\&C network. By combining a finite-statistical two-decoy BB84 quantum channel with NIST-standardized ML-KEM-768 encapsulation and ML-DSA-65 authentication, the framework achieves robust quantum and classical threat mitigation across four inter-zone boundaries. Although conservative finite-key WCP physics reduces raw key rates relative to idealized models, decoupling background key generation from per-message transport via session amortization effectively resolves real-time latency bottlenecks for mission-critical control loops. Furthermore, threat modeling and scalability analyses confirm that dual-layer key establishment provides superior security margins over legacy (classical) baselines while remaining viable across expanding multi-zone plant topologies. Overall, these findings demonstrate that quantum-safe transitions for long-lived nuclear OT infrastructure are both cryptographically effective and operationally achievable when key-management architecture and statistical rigor are integrated into the core network design. Future work includes an FPGA/QKD-hardware testbed integration, mapping the hybrid session-key layer onto SMR-relevant field protocols (Modbus/TCP, OPC-UA), NRC RG 5.71-aligned regulatory review, and an experimentally measured finite-statistical decoy-state key rate.
 
 \nocite{ref24}
 \begingroup\footnotesize
