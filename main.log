@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.8.11)  28 AUG 2026 23:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.8.11)  30 AUG 2026 00:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -395,67 +395,119 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 64.
 
 (/usr/share/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/f
-onts/enc/dvips/base/8r.enc}
+)
+Underfull \hbox (badness 1460) in paragraph at lines 79--80
+\OT1/ptm/m/n/10 establishment layer with a zone-segmented, IEC 62443-
+ []
+
+
+Underfull \vbox (badness 2189) has occurred while \output is active []
+
+ [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fo
+nts/enc/dvips/base/8r.enc}
 
 
 ]
 <Images/Picture1.png, id=10, 989.6172pt x 1235.0943pt>
 File: Images/Picture1.png Graphic file (type png)
 <use Images/Picture1.png>
-Package pdftex.def Info: Images/Picture1.png  used on input line 89.
-(pdftex.def)             Requested size: 163.79846pt x 204.42253pt.
+Package pdftex.def Info: Images/Picture1.png  used on input line 90.
+(pdftex.def)             Requested size: 252.0pt x 314.502pt.
 <Images/Picture2.png, id=11, 469.755pt x 816.80156pt>
 File: Images/Picture2.png Graphic file (type png)
 <use Images/Picture2.png>
-Package pdftex.def Info: Images/Picture2.png  used on input line 120.
-(pdftex.def)             Requested size: 138.60077pt x 240.99176pt.
+Package pdftex.def Info: Images/Picture2.png  used on input line 121.
+(pdftex.def)             Requested size: 252.0pt x 438.17477pt.
 
-Underfull \hbox (badness 2653) in paragraph at lines 125--126
+Underfull \hbox (badness 2653) in paragraph at lines 126--127
 []\OT1/ptm/m/n/10 Fig. 2[] traces the pipeline from the five-zone SMR
  []
 
 [2 <./Images/Picture1.png (PNG copy)> <./Images/Picture2.png>]
-<Images/Picture3.png, id=25, 570.933pt x 354.123pt>
+<Images/Picture3.png, id=22, 570.933pt x 354.123pt>
 File: Images/Picture3.png Graphic file (type png)
 <use Images/Picture3.png>
-Package pdftex.def Info: Images/Picture3.png  used on input line 217.
+Package pdftex.def Info: Images/Picture3.png  used on input line 218.
 (pdftex.def)             Requested size: 201.60077pt x 125.0418pt.
  [3 <./Images/Picture3.png>]
 <Images/Picture4.png, id=30, 498.663pt x 296.307pt>
 File: Images/Picture4.png Graphic file (type png)
 <use Images/Picture4.png>
-Package pdftex.def Info: Images/Picture4.png  used on input line 299.
-(pdftex.def)             Requested size: 201.60077pt x 119.79117pt.
+Package pdftex.def Info: Images/Picture4.png  used on input line 300.
+(pdftex.def)             Requested size: 252.0pt x 149.7401pt.
 <Images/Picture5.png, id=31, 570.933pt x 354.123pt>
 File: Images/Picture5.png Graphic file (type png)
 <use Images/Picture5.png>
-Package pdftex.def Info: Images/Picture5.png  used on input line 346.
-(pdftex.def)             Requested size: 163.79846pt x 101.59613pt.
- [4 <./Images/Picture4.png> <./Images/Picture5.png>]
-<Images/Picture6.png, id=39, 498.663pt x 296.307pt>
+Package pdftex.def Info: Images/Picture5.png  used on input line 347.
+(pdftex.def)             Requested size: 201.60077pt x 125.0418pt.
+ [4 <./Images/Picture4.png>]
+<Images/Picture6.png, id=38, 498.663pt x 296.307pt>
 File: Images/Picture6.png Graphic file (type png)
 <use Images/Picture6.png>
-Package pdftex.def Info: Images/Picture6.png  used on input line 390.
-(pdftex.def)             Requested size: 201.60077pt x 119.79117pt.
-<Images/Picture7.png, id=40, 714.7503pt x 440.847pt>
+Package pdftex.def Info: Images/Picture6.png  used on input line 391.
+(pdftex.def)             Requested size: 252.0pt x 149.7401pt.
+<Images/Picture7.png, id=39, 714.7503pt x 440.847pt>
 File: Images/Picture7.png Graphic file (type png)
 <use Images/Picture7.png>
-Package pdftex.def Info: Images/Picture7.png  used on input line 399.
-(pdftex.def)             Requested size: 181.4403pt x 111.90662pt.
-<Images/Picture8.png, id=41, 498.663pt x 296.307pt>
+Package pdftex.def Info: Images/Picture7.png  used on input line 400.
+(pdftex.def)             Requested size: 252.0pt x 155.42885pt.
+<Images/Picture8.png, id=40, 498.663pt x 296.307pt>
 File: Images/Picture8.png Graphic file (type png)
 <use Images/Picture8.png>
-Package pdftex.def Info: Images/Picture8.png  used on input line 408.
-(pdftex.def)             Requested size: 163.79846pt x 97.32948pt.
-<Images/Picture9.png, id=42, 498.663pt x 296.307pt>
+Package pdftex.def Info: Images/Picture8.png  used on input line 409.
+(pdftex.def)             Requested size: 252.0pt x 149.7401pt.
+<Images/Picture9.png, id=41, 498.663pt x 296.307pt>
 File: Images/Picture9.png Graphic file (type png)
 <use Images/Picture9.png>
-Package pdftex.def Info: Images/Picture9.png  used on input line 419.
-(pdftex.def)             Requested size: 189.0pt x 112.30394pt.
- [5 <./Images/Picture6.png> <./Images/Picture7.png> <./Images/Picture8.png> <./
-Images/Picture9.png>] (./main.bbl
-Underfull \hbox (badness 1688) in paragraph at lines 107--111
+Package pdftex.def Info: Images/Picture9.png  used on input line 420.
+(pdftex.def)             Requested size: 252.0pt x 149.7401pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 452--453
+[]\OT1/ptm/m/n/10 This pa-per pre-sented a provenance-audited hy-brid
+ []
+
+
+Underfull \hbox (badness 3849) in paragraph at lines 452--453
+\OT1/ptm/m/n/10 QKD+PQC se-cu-rity ar-chi-tec-ture tai-lored to the multi-
+ []
+
+
+Underfull \hbox (badness 3108) in paragraph at lines 452--453
+\OT1/ptm/m/n/10 finite-statistical two-decoy BB84 quan-tum chan-nel with
+ []
+
+
+Underfull \hbox (badness 1960) in paragraph at lines 452--453
+\OT1/ptm/m/n/10 NIST-standardized ML-KEM-768 en-cap-su-la-tion and ML-
+ []
+
+
+Underfull \hbox (badness 4886) in paragraph at lines 452--453
+\OT1/ptm/m/n/10 DSA-65 au-then-ti-ca-tion, the frame-work achieves ro-bust
+ []
+
+
+Underfull \hbox (badness 1748) in paragraph at lines 452--453
+\OT1/ptm/m/n/10 over legacy (clas-si-cal) base-lines while re-main-ing vi-able
+ []
+
+
+Underfull \hbox (badness 2717) in paragraph at lines 452--453
+\OT1/ptm/m/n/10 net-work de-sign. Fu-ture work in-cludes an FPGA/QKD-
+ []
+
+
+Underfull \hbox (badness 4739) in paragraph at lines 452--453
+\OT1/ptm/m/n/10 layer onto SMR-relevant field pro-to-cols (Mod-bus/TCP,
+ []
+
+[5 <./Images/Picture5.png> <./Images/Picture6.png> <./Images/Picture7.png>]
+(./main.bbl
+Underfull \hbox (badness 1688) in paragraph at lines 94--98
 \OT1/ptm/m/n/8 T. Cronin, P. G. Evans, and S. Chatzi-dakis, ``Demon-stra-tion o
 f
  []
@@ -472,20 +524,20 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[6] (./main.aux)
+[6 <./Images/Picture8.png> <./Images/Picture9.png>] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 5616 strings out of 469515
- 89117 string characters out of 5470807
- 511229 words of memory out of 5000000
- 34187 multiletter control sequences out of 15000+600000
+ 5614 strings out of 469515
+ 89119 string characters out of 5470807
+ 511593 words of memory out of 5000000
+ 34185 multiletter control sequences out of 15000+600000
  672978 words of font info for 129 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 57i,14n,65p,1508b,447s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,14n,65p,1519b,447s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/
 texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fon
 ts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/fonts/type1/public
@@ -500,7 +552,7 @@ st/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf-dist/fonts/type1/
 urw/times/utmb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><
 /usr/share/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texmf-dist/f
 onts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (6 pages, 1175530 bytes).
+Output written on main.pdf (6 pages, 1173589 bytes).
 PDF statistics:
  127 PDF objects out of 1000 (max. 8388607)
  67 compressed objects within 1 object stream
