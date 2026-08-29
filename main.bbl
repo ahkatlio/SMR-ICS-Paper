@@ -52,11 +52,6 @@ J.~Son, S.~Tak, and B.~Inhye, ``Evaluation of cryptographic algorithm
   performance for digital i\&c systems in nuclear power plants,'' \emph{Nuclear
   Engineering and Technology}, vol.~55, 2023.
 
-\bibitem{ref7}
-{Pacific Northwest National Laboratory / Idaho National Laboratory}, ``Smr
-  cybersecurity regulatory gap analysis,'' in \emph{Proc. Institute of Nuclear
-  Materials Management (INMM) Annual Meeting}, 2023.
-
 \bibitem{ref9}
 S.~Zaidi, M.~Rahman, and A.~Khan, ``Threat modeling for nuclear facility
   cybersecurity: Nation-state, insider and supply-chain vectors,'' \emph{Risk
@@ -65,14 +60,6 @@ S.~Zaidi, M.~Rahman, and A.~Khan, ``Threat modeling for nuclear facility
 \bibitem{ref10}
 {National Institute of Standards and Technology}, ``Module-lattice-based
   key-encapsulation mechanism standard,'' NIST, FIPS 203, Aug. 2024.
-
-\bibitem{ref11}
-------, ``Module-lattice-based digital signature standard,'' NIST, FIPS 204,
-  Aug. 2024.
-
-\bibitem{ref12}
-------, ``Stateless hash-based digital signature standard,'' NIST, FIPS 205,
-  Aug. 2024.
 
 \bibitem{ref13}
 H.-K. Lo, X.~Ma, and K.~Chen, ``Decoy state quantum key distribution,''
@@ -112,10 +99,6 @@ K.~Gkouliaras, V.~Theos, T.~Miller, B.~Jowers, G.~Kennedy, A.~Grant, T.~Cronin,
 \bibitem{ref21}
 {European Telecommunications Standards Institute}, ``Quantum key distribution
   (qkd); application interface,'' ETSI, Group Specification GS QKD 004, 2020.
-
-\bibitem{ref19}
-R.~Chhetri, ``Benchmarking nist-standardised ml-kem and ml-dsa on arm
-  cortex-m0+,'' \emph{arXiv preprint arXiv:2603.19340}, 2026.
 
 \bibitem{ref24}
 M.~Stanley, Y.~Gui, D.~Unnikrishnan, S.~R.~G. Hall, and I.~Fatadin, ``Recent
