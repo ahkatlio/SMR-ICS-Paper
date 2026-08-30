@@ -6,32 +6,34 @@
 \citation{ref6,ref9}
 \citation{ref10}
 \citation{ref13,ref15,ref16,ref17}
+\citation{ref10}
 \providecommand \oddpage@label [2]{}
 \@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}System Model}{1}{}\protected@file@percent }
+\newlabel{sec:system_model}{{II}{1}{}{section.2}{}}
+\citation{ref16}
+\citation{ref13}
 \citation{ref16}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Five-zone SMR I\&C architecture aligned to IEC 62443 security zones.}}{2}{}\protected@file@percent }
 \newlabel{fig:architecture}{{1}{2}{}{figure.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {II}System Model}{2}{}\protected@file@percent }
-\newlabel{sec:system_model}{{II}{2}{}{section.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {III}Methodology}{2}{}\protected@file@percent }
-\newlabel{sec:methodology}{{III}{2}{}{section.3}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces SMR ZONE BOUNDARY CHARACTERISTICS AND CONTROL-LOOP DEADLINES}}{2}{}\protected@file@percent }
 \newlabel{tab:zone_boundary}{{I}{2}{}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Methodology}{2}{}\protected@file@percent }
+\newlabel{sec:methodology}{{III}{2}{}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Finite-Key BB84 Channel and Decoy-State Extension}{2}{}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Overview of the hybrid QKD+PQC evaluation methodology and processing pipeline.}}{2}{}\protected@file@percent }
 \newlabel{fig:pipeline}{{2}{2}{}{figure.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Finite-Key BB84 Channel and Decoy-State Extension}{2}{}\protected@file@percent }
-\citation{ref13}
-\citation{ref16}
+\newlabel{eq:channel_transmittance}{{1}{2}{}{equation.1}{}}
+\newlabel{eq:binary_entropy}{{2}{2}{}{equation.2}{}}
+\newlabel{eq:gain}{{3}{2}{}{equation.3}{}}
+\newlabel{eq:qber}{{4}{2}{}{equation.4}{}}
 \citation{ref16}
 \citation{ref16}
 \citation{ref22}
 \citation{ref23}
 \citation{ref25}
 \citation{ref21}
-\newlabel{eq:channel_transmittance}{{1}{3}{}{equation.1}{}}
-\newlabel{eq:binary_entropy}{{2}{3}{}{equation.2}{}}
-\newlabel{eq:gain}{{3}{3}{}{equation.3}{}}
-\newlabel{eq:qber}{{4}{3}{}{equation.4}{}}
+\citation{ref21}
 \newlabel{eq:hoeffding}{{5}{3}{}{equation.5}{}}
 \newlabel{eq:conf_interval}{{6}{3}{}{equation.6}{}}
 \newlabel{eq:ideal_key_length}{{7}{3}{}{equation.7}{}}
@@ -41,42 +43,46 @@
 \newlabel{eq:key_rate}{{11}{3}{}{equation.11}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces FINITE-STATISTICAL QKD: IDEAL VS. TWO-DECOY WCP KEY RATE}}{3}{}\protected@file@percent }
 \newlabel{tab:qkd_key_rate}{{II}{3}{}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}PQC Integration and Hybrid Key Construction}{3}{}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Finite-statistical secret key rate: ideal single-photon vs. two-decoy WCP source, per boundary.}}{3}{}\protected@file@percent }
 \newlabel{fig:key_rate}{{3}{3}{}{figure.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}PQC Integration and Hybrid Key Construction}{3}{}\protected@file@percent }
 \newlabel{eq:hybrid_key}{{12}{3}{}{equation.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces PQC PRIMITIVE BENCHMARK (LIBOQS, N = 100 TRIALS)}}{3}{}\protected@file@percent }
+\newlabel{tab:pqc_benchmark}{{III}{3}{}{table.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Latency Model and Key Amortization}{3}{}\protected@file@percent }
-\citation{ref21}
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces PQC PRIMITIVE BENCHMARK (LIBOQS, N = 100 TRIALS)}}{4}{}\protected@file@percent }
-\newlabel{tab:pqc_benchmark}{{III}{4}{}{table.3}{}}
-\newlabel{eq:demand_rate}{{13}{4}{}{equation.13}{}}
-\newlabel{eq:sufficiency}{{14}{4}{}{equation.14}{}}
-\newlabel{eq:fill_time}{{15}{4}{}{equation.15}{}}
-\newlabel{eq:message_latency}{{16}{4}{}{equation.16}{}}
+\newlabel{eq:demand_rate}{{13}{3}{}{equation.13}{}}
+\newlabel{eq:sufficiency}{{14}{3}{}{equation.14}{}}
+\newlabel{eq:fill_time}{{15}{3}{}{equation.15}{}}
+\newlabel{eq:message_latency}{{16}{3}{}{equation.16}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces LATENCY BUDGET BY BOUNDARY (NAIVE VS. AMORTIZED)}}{4}{}\protected@file@percent }
 \newlabel{tab:latency}{{IV}{4}{}{table.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Effective per-message latency vs. number of messages sharing one session key. Amortization drives effective latency below 0.2 ms beyond $\approx $100 messages.}}{4}{}\protected@file@percent }
+\newlabel{fig:latency}{{4}{4}{}{figure.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Decomposed Zone Protection Index (ZPI)}{4}{}\protected@file@percent }
 \newlabel{eq:hz}{{17}{4}{}{equation.17}{}}
 \newlabel{eq:rbase}{{18}{4}{}{equation.18}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Effective per-message latency vs. number of messages sharing one session key. Amortization drives effective latency below 0.2 ms beyond $\approx $100 messages.}}{4}{}\protected@file@percent }
-\newlabel{fig:latency}{{4}{4}{}{figure.4}{}}
 \newlabel{eq:zpi}{{19}{4}{}{equation.19}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces ZONE PROTECTION INDEX BY BOUNDARY}}{4}{}\protected@file@percent }
 \newlabel{tab:zpi}{{V}{4}{}{table.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Proposed Zone Protection Index per inter-zone boundary against illustrative IEC 62443 SL-2/SL-3 reference thresholds.}}{4}{}\protected@file@percent }
+\newlabel{fig:zpi}{{5}{4}{}{figure.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Threat Simulation and Corrected Statistical Methods}{4}{}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Proposed Zone Protection Index per inter-zone boundary against illustrative IEC 62443 SL-2/SL-3 reference thresholds.}}{5}{}\protected@file@percent }
-\newlabel{fig:zpi}{{5}{5}{}{figure.5}{}}
-\newlabel{eq:cohens_d}{{20}{5}{}{equation.20}{}}
-\newlabel{eq:relative_reduction}{{21}{5}{}{equation.21}{}}
+\newlabel{eq:cohens_d}{{20}{4}{}{equation.20}{}}
+\newlabel{eq:relative_reduction}{{21}{4}{}{equation.21}{}}
+\citation{ref10}
 \@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces MEAN NETWORK ASR BY CONFIGURATION (20 BOUNDARY$\times $ATTACK BLOCKS)}}{5}{}\protected@file@percent }
 \newlabel{tab:asr}{{VI}{5}{}{table.6}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Threat-model Monte Carlo mean attack success rate (ASR) by configuration, with bootstrap 95\% confidence intervals.}}{5}{}\protected@file@percent }
 \newlabel{fig:asr}{{6}{5}{}{figure.6}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Mean attack success rate by attack type and configuration, disaggregated across all four inter-zone boundaries (20 boundary$\times $attack blocks).}}{5}{}\protected@file@percent }
 \newlabel{fig:disaggregated}{{7}{5}{}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Mean model-implied ASR by configuration under $\pm $30\% residual-factor perturbation.}}{5}{}\protected@file@percent }
+\newlabel{fig:sensitivity}{{8}{5}{}{figure.8}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-F}}Key-Resource Scalability}{5}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {IV}Statistical Validation Summary}{5}{}\protected@file@percent }
 \newlabel{sec:results}{{IV}{5}{}{section.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusion}{5}{}\protected@file@percent }
+\newlabel{sec:conclusion}{{V}{5}{}{section.5}{}}
 \citation{ref24}
 \bibstyle{IEEEtran}
 \bibdata{reference}
@@ -97,13 +103,9 @@
 \bibcite{ref25}{15}
 \bibcite{ref21}{16}
 \bibcite{ref24}{17}
-\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Mean model-implied ASR by configuration under $\pm $30\% residual-factor perturbation.}}{6}{}\protected@file@percent }
-\newlabel{fig:sensitivity}{{8}{6}{}{figure.8}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Projected key-sufficiency ratio vs. number of network zones, with illustrative key-sufficient threshold at ratio = 1.}}{6}{}\protected@file@percent }
 \newlabel{fig:scalability}{{9}{6}{}{figure.9}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces STATISTICAL VALIDATION SUMMARY}}{6}{}\protected@file@percent }
 \newlabel{tab:stat_summary}{{VII}{6}{}{table.7}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusion}{6}{}\protected@file@percent }
-\newlabel{sec:conclusion}{{V}{6}{}{section.5}{}}
 \@writefile{toc}{\contentsline {section}{References}{6}{}\protected@file@percent }
 \gdef \@abspage@last{6}
