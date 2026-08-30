@@ -22,40 +22,43 @@
 \BIBdecl
 
 \bibitem{ref4}
-{Cybersecurity and Infrastructure Security Agency (CISA) and U.S. Dept. of
-  Energy}, ``Quantum-readiness: Migration to post-quantum cryptography for
-  operational technology,'' Joint Guidance, Tech. Rep., 2024.
+{Cybersecurity and Infrastructure Security Agency (CISA), National Security
+  Agency (NSA), and National Institute of Standards and Technology (NIST)},
+  ``Quantum-readiness: Migration to post-quantum cryptography,'' CISA/NSA/NIST
+  Joint Fact Sheet, Tech. Rep., 2023.
 
 \bibitem{ref1}
-C.~Garms, T.~Para{\"\i}so, I.~De~Marco, R.~I. Woodward, and A.~J. Shields,
-  ``Experimental integration of quantum key distribution and post-quantum
-  cryptography in a hybrid quantum-safe cryptosystem,'' \emph{Advanced Quantum
-  Technologies}, vol.~7, no.~12, p. 2400208, 2024.
+L.~Garms, T.~K. Para{\"\i}so, N.~Hanley, A.~Khalid, C.~Rafferty, J.~Grant,
+  J.~Newman, A.~J. Shields, C.~Cid, and M.~O'Neill, ``Experimental integration
+  of quantum key distribution and post-quantum cryptography in a hybrid
+  quantum-safe cryptosystem,'' \emph{Advanced Quantum Technologies}, vol.~7,
+  no.~4, p. 2300304, 2024.
 
 \bibitem{ref2}
 B.~Zeng \emph{et~al.}, ``Practical hybrid pqc-qkd protocols with enhanced
   security and performance,'' \emph{arXiv preprint arXiv:2411.01086}, 2024.
 
 \bibitem{ref3}
-M.~Geitz, R.~D{\"o}ring, and R.-P. Braun, ``Flexible quantum key distribution
-  network architecture for seamless integration and hybridization of pqc,'' in
-  \emph{Proc. IEEE Int. Conf. on Future Systems and Protocols (ICFSP)}, 2023.
+M.~Geitz, R.~D{\"o}ring, and R.-P. Braun, ``Hybrid qkd \& pqc protocols
+  implemented in the berlin openqkd testbed,'' in \emph{2023 8th International
+  Conference on Frontiers of Signal Processing (ICFSP)}.\hskip 1em plus 0.5em
+  minus 0.4em\relax IEEE, 2023, pp. 69--74.
 
 \bibitem{ref5}
-G.~Oliva~del Moral, A.~deMarti iOlius, G.~Vidal, P.~M. Crespo, and
-  J.~Etxezarreta~Martinez, ``Quantum key distribution and post-quantum
-  cryptography for critical infrastructure protection,'' \emph{arXiv preprint
+J.~Oliva~del Moral, A.~deMarti iOlius, G.~Vidal, P.~M. Crespo, and
+  J.~Etxezarreta~Martinez, ``Cybersecurity in critical infrastructures: A
+  post-quantum cryptography perspective,'' \emph{arXiv preprint
   arXiv:2401.03780}, 2024.
 
 \bibitem{ref6}
-J.~Son, S.~Tak, and B.~Inhye, ``Evaluation of cryptographic algorithm
-  performance for digital i\&c systems in nuclear power plants,'' \emph{Nuclear
-  Engineering and Technology}, vol.~55, 2023.
+J.~Y. Son, T.~Tak, and H.~Inhye, ``Modeling cryptographic algorithms validation
+  and developing block ciphers with electronic code book for a control system
+  at nuclear power plants,'' \emph{Nuclear Engineering and Technology},
+  vol.~55, no.~1, pp. 25--36, 2023.
 
 \bibitem{ref9}
-S.~Zaidi, M.~Rahman, and A.~Khan, ``Threat modeling for nuclear facility
-  cybersecurity: Nation-state, insider and supply-chain vectors,'' \emph{Risk
-  Analysis}, 2025.
+S.~Zaidi and S.~J. Ghalib, ``Cyber resilience and strategic stability: Securing
+  nuclear facilities in the digital age,'' \emph{Risk Analysis}, 2025.
 
 \bibitem{ref10}
 {National Institute of Standards and Technology}, ``Module-lattice-based
