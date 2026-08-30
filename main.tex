@@ -23,43 +23,43 @@
 
 \title{A Hybrid Quantum-Classical Security framework for a Small Modular Reactor Instrumentation and Control Network}
 
-\author{
-\IEEEauthorblockN{1\textsuperscript{st} Given Name Surname}
-\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
-\textit{name of organization (of Aff.)}\\
-City, Country \\
-email address or ORCID}
-\and
-\IEEEauthorblockN{2\textsuperscript{nd} Given Name Surname}
-\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
-\textit{name of organization (of Aff.)}\\
-City, Country \\
-email address or ORCID}
-\and
-\IEEEauthorblockN{3\textsuperscript{rd} Given Name Surname}
-\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
-\textit{name of organization (of Aff.)}\\
-City, Country \\
-email address or ORCID}
-\and
-\IEEEauthorblockN{4\textsuperscript{th} Given Name Surname}
-\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
-\textit{name of organization (of Aff.)}\\
-City, Country \\
-email address or ORCID}
-\and
-\IEEEauthorblockN{5\textsuperscript{th} Given Name Surname}
-\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
-\textit{name of organization (of Aff.)}\\
-City, Country \\
-email address or ORCID}
-\and
-\IEEEauthorblockN{6\textsuperscript{th} Given Name Surname}
-\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
-\textit{name of organization (of Aff.)}\\
-City, Country \\
-email address or ORCID}
-}
+% \author{
+% \IEEEauthorblockN{1\textsuperscript{st} Given Name Surname}
+% \IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
+% \textit{name of organization (of Aff.)}\\
+% City, Country \\
+% email address or ORCID}
+% \and
+% \IEEEauthorblockN{2\textsuperscript{nd} Given Name Surname}
+% \IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
+% \textit{name of organization (of Aff.)}\\
+% City, Country \\
+% email address or ORCID}
+% \and
+% \IEEEauthorblockN{3\textsuperscript{rd} Given Name Surname}
+% \IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
+% \textit{name of organization (of Aff.)}\\
+% City, Country \\
+% email address or ORCID}
+% \and
+% \IEEEauthorblockN{4\textsuperscript{th} Given Name Surname}
+% \IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
+% \textit{name of organization (of Aff.)}\\
+% City, Country \\
+% email address or ORCID}
+% \and
+% \IEEEauthorblockN{5\textsuperscript{th} Given Name Surname}
+% \IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
+% \textit{name of organization (of Aff.)}\\
+% City, Country \\
+% email address or ORCID}
+% \and
+% \IEEEauthorblockN{6\textsuperscript{th} Given Name Surname}
+% \IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
+% \textit{name of organization (of Aff.)}\\
+% City, Country \\
+% email address or ORCID}
+% }
 
 \maketitle
 
@@ -92,7 +92,7 @@ Rest of the paper is organized as follows: Section~\ref{sec:system_model} descri
 \label{fig:architecture}
 \end{figure}
 
-The SMR I\&C network is modeled as a directed graph of 19 nodes across five IEC 62443  zones: Zone 1 (safety and field instrumentation), Zone 2 (distributed control system and plant-floor firewall), Zone 3 (supervisory HMI and historian), Zone 4 (enterprise workstations and Active Directory), and Zone 5 (DMZ and external gateway), as shown in Fig.~\ref{fig:architecture}. As summarized in Table~\ref{tab:zone_boundary}, mean node vulnerability increases monotonically from Zone 1 (0.34) to Zone 5 (0.75), reflecting the standard ICS assumption that outer zones face greater exposure while inner zones carry greater consequence. Each inter-zone boundary is protected by an independent hybrid QKD+PQC session, combining a finite-key BB84 quantum channel with NIST-standardized ML-KEM-768 encapsulation and ML-DSA-65 authentication. Five attack-path archetypes: man-in-the-middle, replay, false-data injection, insider, and malware propagation, drive the Monte Carlo threat simulation of Section~\ref{sec:methodology}-E.
+The SMR I\&C network is modeled as a directed graph of 19 nodes across five IEC 62443  zones: Zone 1 (safety and field instrumentation), Zone 2 (distributed control system and plant-floor firewall), Zone 3 (supervisory HMI and historian), Zone 4 (enterprise workstations and Active Directory), and Zone 5 (DMZ and external gateway), as shown in Fig.~\ref{fig:architecture}. As summarized in Table~\ref{tab:zone_boundary}, mean node vulnerability increases monotonically from Zone 1 (0.34) to Zone 5 (0.75), reflecting the standard ICS assumption that outer zones face greater exposure while inner zones carry greater consequence. Each inter-zone boundary is protected by an independent hybrid QKD+PQC session, combining a finite-key BB84 quantum channel with NIST-standardized ML-KEM-768 encapsulation (FIPS 203) \cite{ref10} and ML-DSA-65 authentication. Five attack-path archetypes: man-in-the-middle, replay, false-data injection, insider, and malware propagation, drive the Monte Carlo threat simulation of Section~\ref{sec:methodology}-E.
 
 \begin{table}[htbp]
 \caption{SMR ZONE BOUNDARY CHARACTERISTICS AND CONTROL-LOOP DEADLINES}
@@ -449,7 +449,7 @@ ZPI vs. inverse CVSS ($n=4$) & $r=1.00$ & $8.8\times10^{-8}$ & Exploratory / cir
 
 \section{Conclusion}
 \label{sec:conclusion}
-This paper presented a provenance-audited hybrid QKD+PQC security architecture tailored to the multi-decade service lifecycles and real-time constraints of an IEC 62443-aligned SMR I\&C network. By combining a finite-statistical two-decoy BB84 quantum channel with NIST-standardized ML-KEM-768 encapsulation and ML-DSA-65 authentication, the framework achieves robust quantum and classical threat mitigation across four inter-zone boundaries. Although conservative finite-key WCP physics reduces raw key rates relative to idealized models, decoupling background key generation from per-message transport via session amortization effectively resolves real-time latency bottlenecks for mission-critical control loops. Furthermore, threat modeling and scalability analyses confirm that dual-layer key establishment provides superior security margins over legacy (classical) baselines while remaining viable across expanding multi-zone plant topologies. Overall, these findings demonstrate that quantum-safe transitions for long-lived nuclear OT infrastructure are both cryptographically effective and operationally achievable when key-management architecture and statistical rigor are integrated into the core network design. Future work includes an FPGA/QKD-hardware testbed integration, mapping the hybrid session-key layer onto SMR-relevant field protocols (Modbus/TCP, OPC-UA), NRC RG 5.71-aligned regulatory review, and an experimentally measured finite-statistical decoy-state key rate.
+This paper presented a provenance-audited hybrid QKD+PQC security architecture tailored to the multi-decade service lifecycles and real-time constraints of an IEC 62443-aligned SMR I\&C network. By combining a finite-statistical two-decoy BB84 quantum channel with NIST-standardized ML-KEM-768 encapsulation (FIPS 203) \cite{ref10} and ML-DSA-65 authentication, the framework achieves robust quantum and classical threat mitigation across four inter-zone boundaries. Although conservative finite-key WCP physics reduces raw key rates relative to idealized models, decoupling background key generation from per-message transport via session amortization effectively resolves real-time latency bottlenecks for mission-critical control loops. Furthermore, threat modeling and scalability analyses confirm that dual-layer key establishment provides superior security margins over legacy (classical) baselines while remaining viable across expanding multi-zone plant topologies. Overall, these findings demonstrate that quantum-safe transitions for long-lived nuclear OT infrastructure are both cryptographically effective and operationally achievable when key-management architecture and statistical rigor are integrated into the core network design. Future work includes an FPGA/QKD-hardware testbed integration, mapping the hybrid session-key layer onto SMR-relevant field protocols (Modbus/TCP, OPC-UA), NRC RG 5.71-aligned regulatory review, and an experimentally measured finite-statistical decoy-state key rate.
 
 \nocite{ref24}
 \begingroup\footnotesize
