@@ -83,22 +83,6 @@ M.~Tomamichel, C.~C.-W. Lim, N.~Gisin, and R.~Renner, ``Tight finite-key
   analysis for quantum cryptography,'' \emph{Nature Communications}, vol.~3, p.
   634, 2012.
 
-\bibitem{ref22}
-{Toshiba Corporation}, ``Why toshiba qkd,''
-  \url{https://www.global.toshiba/ww/products-solutions/security-ict/qkd/why.html},
-  2022.
-
-\bibitem{ref23}
-{Quantum Corridor and Toshiba International Corporation}, ``Quantum corridor,
-  toshiba demonstrate first cross-state quantum key distribution over live
-  commercial metro fiber network,'' Toshiba press release, Dec. 2025.
-
-\bibitem{ref25}
-K.~Gkouliaras, V.~Theos, T.~Miller, B.~Jowers, G.~Kennedy, A.~Grant, T.~Cronin,
-  P.~G. Evans, and S.~Chatzidakis, ``Demonstration of quantum-secure
-  communications in a nuclear reactor,'' \emph{arXiv preprint
-  arXiv:2505.17502}, 2025.
-
 \bibitem{ref21}
 {European Telecommunications Standards Institute}, ``Quantum key distribution
   (qkd); application interface,'' ETSI, Group Specification GS QKD 004, 2020.
